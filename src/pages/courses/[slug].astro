@@ -36,7 +36,6 @@ const sectionLinks = [
   { id: "materials", label: "Materials", show: course.materials.length > 0 },
   { id: "policies", label: "Key policies", show: course.policies.length > 0 },
 ].filter((link) => link.show);
-const isArchivedOutline = course.basis.endsWith("outline");
 ---
 
 <Layout title={`${course.code}: ${course.title} — SE31 Nest`} description={course.summary}>
@@ -66,11 +65,6 @@ const isArchivedOutline = course.basis.endsWith("outline");
             </h1>
             <p class="text-lg leading-8 text-brown/85 sm:text-xl">
               {course.summary}
-            </p>
-            <p class="mt-3 text-sm font-semibold text-brown/80">
-              {isArchivedOutline
-                ? "Archived student reference; your current course may differ."
-                : "Built from public sources. Your own outline on LEARN is the final word."}
             </p>
           </div>
 
@@ -144,7 +138,7 @@ const isArchivedOutline = course.basis.endsWith("outline");
           </section>}
 
           {course.outcomes.length > 0 && <section id="outcomes" class="scroll-mt-28">
-            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">What you should learn</h2>
+            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Learning goals</h2>
             <ol class="divide-y divide-teal-deep/10 dark:divide-sky/15">
               {course.outcomes.map((outcome, index) => (
                 <li class="flex gap-4 py-4 text-ink dark:text-paper">
@@ -156,7 +150,7 @@ const isArchivedOutline = course.basis.endsWith("outline");
           </section>}
 
           {hasGrading && <section id="grading" class="scroll-mt-28">
-            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Grading breakdown</h2>
+            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Grading</h2>
             <div class="space-y-6">
               {course.gradingSchemes.map((scheme) => (
                 <div class="cozy-panel overflow-hidden">
@@ -190,7 +184,7 @@ const isArchivedOutline = course.basis.endsWith("outline");
 
             {course.gradingNotes.length > 0 && (
               <div class="mt-5 rounded-3xl bg-soft-teal p-5 dark:bg-sky/10">
-                <h3 class="mb-3 font-semibold text-ink dark:text-paper">Important grading notes</h3>
+                <h3 class="mb-3 font-semibold text-ink dark:text-paper">Notes</h3>
                 <ul class="space-y-2 text-sm leading-relaxed text-muted dark:text-paper/70">
                   {course.gradingNotes.map((note) => <li class="flex gap-3"><span aria-hidden="true">•</span><span>{note}</span></li>)}
                 </ul>
@@ -199,7 +193,7 @@ const isArchivedOutline = course.basis.endsWith("outline");
           </section>}
 
           {course.workload.length > 0 && <section id="workload" class="scroll-mt-28">
-            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">What the workload looked like</h2>
+            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Workload</h2>
             <ul class="space-y-3">
               {course.workload.map((item) => (
                 <li class="flex gap-3 leading-relaxed text-muted dark:text-paper/75">
@@ -211,7 +205,7 @@ const isArchivedOutline = course.basis.endsWith("outline");
           </section>}
 
           {course.materials.length > 0 && <section id="materials" class="scroll-mt-28">
-            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Materials and tools</h2>
+            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Materials</h2>
             <ul class="divide-y divide-teal-deep/10 border-y border-teal-deep/10 dark:divide-sky/15 dark:border-sky/15">
               {course.materials.map((item) => (
                 <li class="flex gap-3 py-4 leading-relaxed text-muted dark:text-paper/75"><span aria-hidden="true" class="text-teal-deep dark:text-sky">•</span><span>{item}</span></li>
@@ -220,7 +214,7 @@ const isArchivedOutline = course.basis.endsWith("outline");
           </section>}
 
           {course.policies.length > 0 && <section id="policies" class="scroll-mt-28">
-            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Policies worth noticing</h2>
+            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Policies</h2>
             <div class="quiet-note p-5">
               <ul class="space-y-3">
                 {course.policies.map((policy) => (
@@ -234,12 +228,8 @@ const isArchivedOutline = course.basis.endsWith("outline");
           </section>}
 
           <section class="rounded-3xl bg-teal-deep p-6 text-paper sm:p-8">
-            <h2 class="mb-3 text-2xl font-semibold">Need the exact wording?</h2>
-            <p class="mb-5 text-paper/85">
-              {isArchivedOutline
-                ? "Open the archived Waterloo outline for full schedules, instructor information, administrative policies and source details. Outlines require a Waterloo login."
-                : "This guide draws on the sources below. Your current course outline, on LEARN or outline.uwaterloo.ca with a Waterloo login, has the official details."}
-            </p>
+            <h2 class="mb-3 text-2xl font-semibold">Sources</h2>
+            <p class="mb-5 text-paper/85">Your current outline on LEARN is the final word. Outlines need a Waterloo login.</p>
             <a href={course.primarySource.url} target="_blank" rel="noopener noreferrer" class="brand-button-primary">
               {course.primarySource.label} ↗
             </a>

@@ -32,81 +32,82 @@ const SRC = {
 
 export const COOP_STEPS: CoopStep[] = [
   {
-    title: "Get your résumé ready",
+    title: "Polish your résumé",
     points: [
-      "You covered résumés, WaterlooWorks and interviews in Co-op Fundamentals for Engineering (CFE) during GENE 119 in the fall. Revisit those materials now.",
-      "Get a second opinion: EngSoc runs résumé critiques, and Waterloo's career advisors take appointments and drop-ins.",
-      "Upload your résumé to WaterlooWorks before the first postings go up on January 9.",
+      "Revisit your CFE material from GENE 119.",
+      "Get it reviewed: EngSoc résumé critiques or a career advisor.",
+      "Upload it to WaterlooWorks before postings open Jan 9.",
     ],
     source: SRC.cfe,
   },
   {
-    title: "Apply on WaterlooWorks",
+    title: "Apply",
     points: [
-      "Jobs go up in rounds. Cycle 1 Posting A (Jan 9–19) allows up to 50 applications.",
-      "Posting B (Jan 20–26) raises the cap to 100 in total, and Cycle 2 (from Feb 13) to 500 in total. Earlier applications count toward these totals.",
-      "Applications close at 9 a.m. ET on the deadline day, not at midnight.",
-      "First-year students can only take 4-month jobs. 8-month jobs aren't permitted in first year.",
+      "Cycle 1 Posting A: up to 50 applications. Posting B: 100 total. Cycle 2: 500 total.",
+      "Applications close at 9 a.m., not midnight.",
+      "4-month jobs only in first year.",
     ],
     source: SRC.dates,
   },
   {
-    title: "Handle interviews and clashes",
+    title: "Interview",
     points: [
-      "Cycle 1 interviews run Jan 22 – Feb 9. There are no interviews during Reading Week.",
-      "If an interview clashes with a class or midterm, submit WaterlooWorks form 5009 (“Interview Conflict – Request Alternate Time”). Don't contact the employer yourself; co-op staff reschedule on your behalf.",
-      "Instructors don't have to move a test for an interview. Several 1B outlines say outright that a co-op interview isn't a valid reason to miss one.",
-      "No update by 4:30 p.m. the business day before? Contact the CEE Hub (details below).",
+      "Cycle 1 interviews: Jan 22 – Feb 9. None during Reading Week.",
+      "Clash with a class or test? Submit WaterlooWorks form 5009. Don't contact the employer.",
+      "Instructors don't have to move a test for an interview.",
     ],
     source: SRC.conflicts,
   },
   {
-    title: "Rank carefully: a match is binding",
+    title: "Rank (matches are binding)",
     points: [
-      "After interviews, employers rank you: “1 (Offer)”, “Ranked” (2–10), or “Not Ranked”. You rank them back.",
-      "Rank the job you want most as 1. If you rank several offers as 1, WaterlooWorks picks one at random.",
-      "Ranking a job 10 does not stop you being matched with it. To guarantee you won't be matched with a job, use “Not Interested” (up to ten per term, with a reason).",
-      "If you don't submit rankings, every job is ranked 10 for you. Once matched, you're considered employed and must honour the match.",
+      "Rank your top choice 1. Multiple 1s get picked at random.",
+      "Ranking a job 10 can still match you. Use “Not Interested” to rule it out.",
+      "No rankings submitted means everything is ranked 10.",
     ],
     source: SRC.rank,
   },
   {
-    title: "No match yet? Keep going",
+    title: "No match? Keep going",
     points: [
-      "Cycle 2 posts new jobs daily from Feb 13, and Cycle 3 runs in late March. The last match is April 2.",
-      "From April 5, hiring is continuous: keep applying, and employers contact you directly with offers.",
-      "Not matching in Cycle 1 is normal, and the later cycles exist for exactly that. Talk to your co-op advisor if you're unsure what to change.",
+      "Cycle 2 posts daily from Feb 13; the last match is Apr 2.",
+      "From Apr 5, keep applying; employers make direct offers.",
     ],
     source: SRC.dates,
   },
   {
-    title: "Found a job yourself?",
+    title: "Found your own job?",
     points: [
-      "Submit the Arrange Your Own Job (AOJ) form in WaterlooWorks within 7 days of accepting the offer, with proof of acceptance.",
-      "Submitting it removes your active WaterlooWorks applications. Review usually takes about 7 business days, and credit isn't guaranteed.",
-      "The job must meet Waterloo's work term requirements; check with your co-op advisor before you accept.",
+      "Submit the AOJ form within 7 days of accepting, with proof.",
+      "This removes your active WaterlooWorks applications. Credit isn't guaranteed.",
     ],
     source: SRC.aoj,
   },
+];
+
+/** Student-written guides recommended by the cohort. */
+export const COOP_GUIDES: CoopSource[] = [
+  { label: "Co-op Résumé Guide", url: "https://docs.google.com/document/d/1Qh0Jp70ce2ParzsWV4TizEAvGyTrDO5WfkacxrHjTFs/edit?usp=sharing" },
+  { label: "Co-op Process Guide", url: "https://docs.google.com/document/d/12qFdJfc2ve2jIFIFHqtIzx0qkN6I5H43kfLo0OQ1X_A/edit?tab=t.0" },
 ];
 
 export const COOP_FACTS: Array<{ label: string; value: string; detail: string; source: CoopSource }> = [
   {
     label: "Co-op fee",
     value: "$836 per term",
-    detail: "2026/27 rate. Engineering students are charged 8 times, starting in 1A, through regular term fees.",
+    detail: "Charged 8 times, starting in 1A.",
     source: SRC.fee,
   },
   {
     label: "Your stream",
     value: "Stream 8",
-    detail: "SE's first work term is in May, right after 1B.",
+    detail: "First work term starts in May.",
     source: SRC.firstYear,
   },
   {
     label: "During the work term",
     value: "PD 19",
-    detail: "Engineering students are automatically enrolled in PD 19 during their first work term; it runs online on LEARN.",
+    detail: "Auto-enrolled during your first work term, online.",
     source: SRC.pd,
   },
 ];
@@ -114,22 +115,22 @@ export const COOP_FACTS: Array<{ label: string; value: string; detail: string; s
 export const COOP_HELP: Array<{ title: string; detail: string; url: string }> = [
   {
     title: "CEE Hub",
-    detail: "Co-op questions and interview problems: 519-888-4026, ceehub@uwaterloo.ca, or in person at the Tatham Centre.",
+    detail: "519-888-4026 · ceehub@uwaterloo.ca · Tatham Centre",
     url: SRC.conflicts.url,
   },
   {
     title: "Your co-op advisor",
-    detail: "Each student has an assigned co-op advisor for job-search strategy and work-term questions.",
+    detail: "Your assigned advisor, for search strategy.",
     url: "https://uwaterloo.ca/co-operative-education/contact-co-operative-education/your-co-op-advisors",
   },
   {
     title: "Career advisors",
-    detail: "Résumé, cover letter and interview appointments plus drop-ins.",
+    detail: "Résumé and interview help.",
     url: "https://uwaterloo.ca/career-development/appointments-drop-ins",
   },
   {
     title: "EngSoc résumé critiques",
-    detail: "Upper-year students review your résumé.",
+    detail: "Upper-years review your résumé.",
     url: SRC.resume.url,
   },
 ];

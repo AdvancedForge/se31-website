@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import PageIntro from "../components/PageIntro.astro";
-import { COOP_FACTS, COOP_HELP, COOP_META, COOP_STEPS } from "../data/coop";
+import { COOP_FACTS, COOP_GUIDES, COOP_HELP, COOP_META, COOP_STEPS } from "../data/coop";
 import { DEADLINES } from "../data/deadlines";
 import { formatTorontoDate, formatTorontoDateTime, getDeadlineStartTime } from "../utils/date";
 
@@ -20,14 +20,16 @@ const coopDates = DEADLINES.filter((deadline) => deadline.category === "co-op").
   <Navbar />
   <main id="main-content" tabindex="-1">
     <PageIntro
-      eyebrow={`Co-op · ${COOP_META.workTerm} work term`}
-      title="Your first co-op search, step by step."
-      description={`SE's first work term starts in May, right after 1B, and the search happens during 1B on WaterlooWorks. Work term: ${COOP_META.workTermDates}.`}
+      eyebrow={`Co-op · ${COOP_META.workTerm}`}
+      title="Your first co-op search."
+      description={`You search during 1B; the work term runs ${COOP_META.workTermDates}.`}
     >
-      <div class="quiet-note mt-7 max-w-4xl text-sm leading-6">
-        <p class="font-bold">Unofficial summary.</p>
-        <p>Co-op rules and dates come from Waterloo's Co-operative and Experiential Education pages, linked in each section. Last checked {formatTorontoDate(COOP_META.lastVerified)}; WaterlooWorks and your co-op advisor have the final word.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        {COOP_GUIDES.map((guide) => (
+          <a href={guide.url} target="_blank" rel="noopener noreferrer" class="brand-button-primary">{guide.label} ↗</a>
+        ))}
       </div>
+      <p class="mt-3 text-sm font-semibold text-brown/80">Student-written guides by Sahil and Daniel. Official rules checked {formatTorontoDate(COOP_META.lastVerified)}.</p>
     </PageIntro>
 
     <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
@@ -39,13 +41,12 @@ const coopDates = DEADLINES.filter((deadline) => deadline.category === "co-op").
               <p class="text-sm font-bold text-teal-deep dark:text-sky">{formatTorontoDateTime(deadline.startDate)}</p>
               <div>
                 <p class="font-semibold text-ink dark:text-paper">{deadline.title}</p>
-                <p class="mt-1 text-sm leading-6 text-muted dark:text-paper/70">{deadline.description}</p>
               </div>
             </li>
           ))}
         </ol>
         <p class="mt-4 text-sm">
-          <a href={`${base}deadlines`} class="brand-text-link font-bold text-teal-deep dark:text-sky">All deadlines, plus a calendar you can subscribe to →</a>
+          <a href={`${base}deadlines`} class="brand-text-link font-bold text-teal-deep dark:text-sky">All deadlines and calendar feed →</a>
         </p>
       </section>
 

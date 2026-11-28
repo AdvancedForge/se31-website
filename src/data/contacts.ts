@@ -21,34 +21,40 @@ export const CONTACTS_LAST_VERIFIED = "2026-11-28";
 
 export const URGENT_HELP: ContactEntry[] = [
   { title: "Emergency", detail: "Life-threatening situations.", lines: ["Call 911"], url: "https://uwaterloo.ca/students/health-and-well-being/after-hour-support", linkLabel: "Get help now" },
-  { title: "Campus Special Constable Service", detail: "24/7 emergency services on campus.", lines: ["519-888-4911"], url: "https://uwaterloo.ca/students/health-and-well-being/after-hour-support", linkLabel: "Get help now" },
-  { title: "Here 24/7", detail: "Addictions, mental health and crisis support in Waterloo Region.", lines: ["1-844-437-3247"], url: "https://uwaterloo.ca/students/health-and-well-being/after-hour-support", linkLabel: "Get help now" },
-  { title: "Good2Talk", detail: "Free, confidential 24/7 support for Ontario post-secondary students.", lines: ["1-866-925-5454", "Text GOOD2TALKON to 686868"], url: "https://uwaterloo.ca/students/health-and-well-being/after-hour-support", linkLabel: "Get help now" },
-  { title: "Suicide Crisis Helpline", detail: "Call or text, any time.", lines: ["9-8-8"], url: "https://uwaterloo.ca/students/health-and-well-being/after-hour-support", linkLabel: "Get help now" },
+  { title: "Campus Special Constable Service", detail: "On-campus emergencies.", lines: ["519-888-4911"], url: "https://uwaterloo.ca/students/health-and-well-being/after-hour-support", linkLabel: "Get help now" },
+  { title: "Here 24/7", detail: "Mental health and crisis support.", lines: ["1-844-437-3247"], url: "https://uwaterloo.ca/students/health-and-well-being/after-hour-support", linkLabel: "Get help now" },
+  { title: "Good2Talk", detail: "Confidential support for students.", lines: ["1-866-925-5454", "Text GOOD2TALKON to 686868"], url: "https://uwaterloo.ca/students/health-and-well-being/after-hour-support", linkLabel: "Get help now" },
+  { title: "Suicide Crisis Helpline", detail: "Call or text.", lines: ["9-8-8"], url: "https://uwaterloo.ca/students/health-and-well-being/after-hour-support", linkLabel: "Get help now" },
 ];
 
 export const CONTACT_GROUPS: ContactGroup[] = [
   {
     id: "program",
     heading: "Your program",
-    intro: "For anything about SE itself: enrolment, course loads, exams, petitions and the SE spaces.",
+    intro: "Enrolment, course loads, exams and anything SE-specific.",
     entries: [
       {
         title: "SE Undergraduate Office",
-        detail: "Academic advising for all SE students: enrolment problems, overloads, taking courses on co-op, supplemental exams, absence concerns and SE lab/lounge issues. Email to book an appointment.",
+        detail: "Academic advising for SE. Email to book an appointment.",
         lines: ["se-office@uwaterloo.ca", "DC 2523A"],
         url: "https://uwaterloo.ca/software-engineering/undergraduate-students/academic-advising",
         linkLabel: "SE academic advising",
       },
       {
         title: "Class reps and class professor",
-        detail: "Your academic and EngSoc reps are listed on the official Class of 2031 page, along with class updates.",
+        detail: "Listed on the official Class of 2031 page.",
         url: "https://uwaterloo.ca/software-engineering/class-homepages",
         linkLabel: "SE class pages",
       },
       {
+        title: "SE31 Discord",
+        detail: "The cohort's chat.",
+        url: "https://discord.gg/8SRwZpA8tU",
+        linkLabel: "Join",
+      },
+      {
         title: "SE Student Society (SESoc)",
-        detail: "Represents SE students and runs inter-cohort events.",
+        detail: "SE-wide events across cohorts.",
         url: "https://se-soc.notion.site/",
         linkLabel: "SESoc",
       },
@@ -57,18 +63,18 @@ export const CONTACT_GROUPS: ContactGroup[] = [
   {
     id: "spaces",
     heading: "SE spaces",
-    intro: "Rooms reserved for SE students.",
+    intro: "SE students only.",
     entries: [
       {
         title: "SE lab for 1st and 2nd years",
-        detail: "Open 24 hours, SE students only. Wi-Fi, power, screens and tables for group work.",
+        detail: "Open 24 hours.",
         lines: ["DC 2577"],
         url: "https://uwaterloo.ca/software-engineering/undergraduate-students/student-life",
         linkLabel: "SE student life",
       },
       {
         title: "SE lounge",
-        detail: "Meeting booth, fridge, microwave and tables, for meals and hanging out.",
+        detail: "Fridge, microwave, tables.",
         lines: ["EIT 3146"],
         url: "https://uwaterloo.ca/software-engineering/undergraduate-students/student-life",
         linkLabel: "SE student life",
@@ -78,24 +84,24 @@ export const CONTACT_GROUPS: ContactGroup[] = [
   {
     id: "absences",
     heading: "Missing a class, test or deadline",
-    intro: "Declare absences in the Student Absence Database, then contact your instructors. Rules differ by situation.",
+    intro: "Declare it in the Student Absence Database, then tell your instructors.",
     entries: [
       {
         title: "Short self-declared absence",
-        detail: "Up to 2 consecutive days, once per term. It can't be used for labs, final exams, scheduled presentations or peer-reviewed group work.",
+        detail: "Up to 2 days, once per term. Not for labs, final exams or presentations.",
         lines: ["absence.uwaterloo.ca"],
         url: "https://uwaterloo.ca/engineering/undergraduate-students/getting-support/declaring-absences",
         linkLabel: "Declaring absences",
       },
       {
         title: "Illness or injury",
-        detail: "Have a healthcare practitioner complete a Verification of Condition form and upload it within 48 hours of the missed work if you're able. If you're ill before a test, tell your instructor before it starts; writing it while ill normally means the grade stands.",
+        detail: "Upload a Verification of Condition form within 48 hours. Sick before a test? Tell your instructor before it starts; if you write it, the grade stands.",
         url: "https://uwaterloo.ca/engineering/undergraduate-students/getting-support/declaring-absences",
         linkLabel: "Declaring absences",
       },
       {
         title: "Longer or ongoing situations",
-        detail: "If it may last more than a week, contact the SE office as well as your instructors. AccessAbility Services can help with accommodations.",
+        detail: "More than a week? Contact the SE office too.",
         url: "https://uwaterloo.ca/engineering/undergraduate-students/getting-support/declaring-absences",
         linkLabel: "Declaring absences",
       },
@@ -104,31 +110,31 @@ export const CONTACT_GROUPS: ContactGroup[] = [
   {
     id: "wellbeing",
     heading: "Wellbeing and accessibility",
-    intro: "Confidential support, in person or virtual.",
+    intro: "Confidential, in person or virtual.",
     entries: [
       {
         title: "Engineering Counselling",
-        detail: "Confidential individual counselling for Engineering students, weekdays 8:30–4:30, in person or virtual.",
+        detail: "Weekdays 8:30–4:30.",
         lines: ["E2 1772"],
         url: "https://uwaterloo.ca/engineering/undergraduate-students/getting-support/engineering-counselling",
         linkLabel: "Engineering counselling",
       },
       {
         title: "Engineering Wellness Navigation",
-        detail: "30-minute appointments to work out which supports fit your situation.",
+        detail: "30 minutes to find the right support.",
         lines: ["E2 1772"],
         url: "https://uwaterloo.ca/engineering/undergraduate-students/getting-support/engineering-counselling",
         linkLabel: "Book wellness navigation",
       },
       {
         title: "WUSA MATES",
-        detail: "One-to-one peer support from trained students.",
+        detail: "Peer support from trained students.",
         url: "https://wusa.ca/services/student-run-services/mates/",
         linkLabel: "MATES",
       },
       {
         title: "AccessAbility Services",
-        detail: "Academic accommodations for disabilities and medical conditions. Register early in the term and activate accommodations each term.",
+        detail: "Accommodations. Register early; activate each term.",
         lines: ["access@uwaterloo.ca", "Needles Hall North, room 1401"],
         url: "https://uwaterloo.ca/accessability-services/",
         linkLabel: "AccessAbility Services",
@@ -138,11 +144,11 @@ export const CONTACT_GROUPS: ContactGroup[] = [
   {
     id: "co-op",
     heading: "Co-op",
-    intro: "For your first job search; see the co-op page for the full timeline.",
+    intro: "See the co-op page for the full timeline.",
     entries: [
       {
         title: "CEE Hub",
-        detail: "Co-op questions, WaterlooWorks problems and urgent interview issues.",
+        detail: "Co-op and WaterlooWorks questions.",
         lines: ["519-888-4026", "ceehub@uwaterloo.ca", "Tatham Centre"],
         url: "https://uwaterloo.ca/co-operative-education/find-your-co-op-job/find-job-waterlooworks/interview/interview-conflicts",
         linkLabel: "Co-operative Education",

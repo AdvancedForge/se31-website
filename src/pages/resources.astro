@@ -21,9 +21,8 @@ const quickLaunchResources = QUICK_LAUNCH.flatMap((item) => {
   <Navbar />
   <main id="main-content" tabindex="-1">
     <PageIntro
-      eyebrow="Links · Curated"
-      title="Cohort resources."
-      description="Open the Waterloo platforms you use every day, or browse a maintained index of academic references and practical tools."
+      eyebrow="Resources"
+      title="Useful links."
     >
       {quickLaunchResources.length > 0 && (
         <nav
@@ -58,7 +57,7 @@ const quickLaunchResources = QUICK_LAUNCH.flatMap((item) => {
       )}
 
       <div class="mt-4 max-w-4xl text-sm leading-6 text-brown/80">
-        <strong class="font-bold">Curated, not exhaustive.</strong> Verify important information with official sources. Have a link worth keeping? <a href={`${base}contribute`} class="brand-text-link font-bold">Share it with the cohort.</a>
+        Got a good link? <a href={`${base}contribute`} class="brand-text-link font-bold">Add it.</a>
       </div>
     </PageIntro>
 

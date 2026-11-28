@@ -66,7 +66,7 @@ export interface SpecialMeeting {
 export const TIMETABLE_META = {
   term: "Winter 2027",
   status: "Official schedule data",
-  audience: "SE31 1B · pick your lab stream to see your exact week",
+  audience: "Pick your lab stream to see your exact week.",
   lastChecked: "2026-11-28",
   sourceLabel: "View Waterloo's class listings",
   sourceUrl: "https://classes.uwaterloo.ca/under.html",
@@ -74,15 +74,15 @@ export const TIMETABLE_META = {
   personalSourceUrl:
     "https://quest.pecs.uwaterloo.ca/psp/SS/ACADEMIC/SA/?cmd=login&languageCd=ENG",
   notice:
-    "Based on Waterloo's published Winter 2027 schedule and Quest rows shared by the cohort. Some tutorial rooms aren't known yet; your own Quest schedule remains authoritative.",
+    "From Waterloo's schedule and Quest rows shared by the cohort. Quest is authoritative.",
   cohortNote:
-    "The cohort is split into three lab streams. Tuesday–Thursday afternoons depend on yours, so they show as one block until you pick a stream under “My sections”.",
+    "Tue–Thu afternoons depend on your lab stream. Pick one under “My sections”.",
   electiveNote:
-    "Your elective isn't shown. Most SE31 electives sit in the Monday/Wednesday 10:30–12:20 gap; check Quest for yours.",
+    "Most SE31 communication-requirement courses (e.g. COMMST 223) sit in the Mon/Wed 10:30–12:20 slot. Check Quest for yours.",
   roomNote:
-    "These tutorials happen at the same time for everyone; choosing a section only fills in its room. Rooms marked “check Quest” haven't been shared yet.",
+    "Same time for everyone; your section only sets the room.",
   datedNote:
-    "Tests, extra lectures, biweekly labs and occasional tutorials. Lab dates appear once you pick a lab stream.",
+    "Tests, extra lectures and labs. Pick a lab stream to see your lab dates.",
 } as const;
 
 const COURSE_COLORS = {
@@ -106,7 +106,7 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
     impact: "time",
     requiresSelection: true,
     defaultLabel: "Not sure — show the afternoons as one block",
-    help: "Your ECE 124 and ECE 140 lab sections share a number (204, 205 or 206), and it decides your ECE 140 tutorial day too.",
+    help: "Your ECE 124/140 lab section number (204, 205 or 206).",
     options: [
       { value: "204", label: "Stream 204", room: "E2 labs", meeting: "TUT Tue · ECE 140 lab Wed · ECE 124 lab Thu" },
       { value: "205", label: "Stream 205", room: "E2 labs", meeting: "ECE 124 lab Tue · TUT Wed · ECE 140 lab Thu" },
@@ -120,7 +120,7 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
     type: "TUT",
     impact: "time",
     defaultLabel: "Not sure — show both tutorials",
-    help: "Each student attends one Friday tutorial.",
+    help: "One Friday tutorial each.",
     options: [
       { value: "101", label: "101 · 11:30", room: "MC 2038 (Jan–Feb), RCH 305 (Mar–Apr)", meeting: "Friday 11:30 AM–12:20 PM" },
       { value: "102", label: "102 · 12:30", room: ROOM_UNKNOWN, meeting: "Friday 12:30–1:20 PM" },
@@ -166,7 +166,7 @@ const WEEKLY_MEETINGS: readonly WeeklyMeeting[] = [
   // Whole-cohort meetings.
   { id: "ece124-lec-002", course: "ECE 124", type: "LEC", section: "002", days: ["Monday", "Wednesday", "Friday"], start: "08:30", end: "09:20", location: "STC 0040", color: COURSE_COLORS.ece124 },
   { id: "math119-lec-002", course: "MATH 119", type: "LEC", section: "002", days: ["Monday", "Wednesday", "Friday"], start: "09:30", end: "10:20", location: "STC 0040", color: COURSE_COLORS.math119 },
-  { id: "elective-slot", course: "Elective", type: "ELEC", days: ["Monday", "Wednesday"], start: "10:30", end: "12:20", location: "Most SE electives — check Quest", color: `${COURSE_COLORS.open} border-dashed` },
+  { id: "elective-slot", course: "Communication course", type: "ELEC", days: ["Monday", "Wednesday"], start: "10:30", end: "12:20", location: "Usually here — check Quest", color: `${COURSE_COLORS.open} border-dashed` },
   { id: "ece192-lec-002", course: "ECE 192", type: "LEC", section: "002", days: ["Monday", "Friday"], start: "13:30", end: "14:20", location: "STC 0060", note: "most weeks", color: COURSE_COLORS.ece192 },
   { id: "se102-sem-001", course: "SE 102", type: "SEM", section: "001", days: ["Monday"], start: "14:30", end: "15:20", location: "STC 0060", color: COURSE_COLORS.se102 },
   { id: "ece140-lec-002", course: "ECE 140", type: "LEC", section: "002", days: ["Tuesday", "Thursday"], start: "08:30", end: "09:50", location: "STC 0040", color: COURSE_COLORS.ece140 },

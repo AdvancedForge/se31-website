@@ -45,20 +45,14 @@ const buckets: Array<{
   <Navbar />
   <main id="main-content" tabindex="-1">
     <PageIntro
-      eyebrow="Dates · Source checked"
-      title="Important deadlines."
-      description="A public record of the dates that shape our first year, from 1A through 1B and our first co-op search, with the official source attached to every entry."
+      eyebrow="Deadlines"
+      title="Important dates."
+      description="First-year and co-op dates, each linked to its official source."
     >
-      <div class="quiet-note mt-7 max-w-4xl text-sm leading-6">
-        <p class="font-bold">Use the official source for final confirmation.</p>
-        <p>Every entry shows when its source was last checked. Statuses update automatically as dates pass.</p>
-      </div>
 
       <div class="cozy-panel mt-5 max-w-4xl p-5">
-        <h2 class="text-lg font-bold text-ink dark:text-paper">Get these dates in your calendar</h2>
-        <p class="mt-1 text-sm leading-6 text-muted dark:text-paper/75">
-          Subscribe once and new or corrected dates show up on their own (calendar apps refresh every few hours to a day).
-        </p>
+        <h2 class="text-lg font-bold text-ink dark:text-paper">Add to your calendar</h2>
+        <p class="mt-1 text-sm leading-6 text-muted dark:text-paper/75">Subscribe once; updates sync automatically.</p>
         <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a href={googleUrl} target="_blank" rel="noopener noreferrer" class="brand-button-primary">Add to Google Calendar ↗</a>
           <a href={webcalUrl} class="brand-button-secondary">Apple Calendar / Outlook</a>
