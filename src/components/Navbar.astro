@@ -1,5 +1,6 @@
 ---
 import { SITE_CONFIG } from "../data/siteConfig";
+import { TIMETABLE_META } from "../data/timetable";
 import BrandMark from "./BrandMark.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
@@ -8,7 +9,7 @@ const base = import.meta.env.BASE_URL;
 const navLinks = [
   { name: "Courses", href: "courses" },
   { name: "Deadlines", href: "deadlines" },
-  { name: "Timetable", href: "timetable", badge: "Fall 2026" },
+  { name: "Timetable", href: "timetable", badge: TIMETABLE_META.term },
   { name: "Resources", href: "resources" },
   { name: "Contribute", href: "contribute" },
 ];
