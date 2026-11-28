@@ -1,12 +1,21 @@
-import type { Course } from "./types";
+import type { Course, CourseTerm } from "./types";
+
+/** The term the homepage features. Switch to "2A" content when it exists. */
+export const CURRENT_COURSE_TERM: CourseTerm = "1B";
+
+export const COURSE_TERM_INFO: Record<CourseTerm, { name: string; season: string }> = {
+  "1A": { name: "1A", season: "Fall 2026" },
+  "1B": { name: "1B", season: "Winter 2027" },
+};
 
 export const COURSES: Course[] = [
   {
     code: "MATH 135",
     slug: "math-135",
     title: "Algebra for Honours Mathematics",
-    archivedTerm: "Fall 2025",
-    outlineUrl: "https://outline.uwaterloo.ca/viewer/view/nyh5zp",
+    term: "1A",
+    basis: "Fall 2025 outline",
+    primarySource: { label: "Waterloo outline", url: "https://outline.uwaterloo.ca/viewer/view/nyh5zp" },
     summary:
       "A proof-focused introduction to mathematical language through number systems, modular arithmetic, complex numbers, and polynomials.",
     overview:
@@ -67,8 +76,9 @@ export const COURSES: Course[] = [
     code: "MATH 117",
     slug: "math-117",
     title: "Calculus 1 for Engineering",
-    archivedTerm: "Fall 2025",
-    outlineUrl: "https://outline.uwaterloo.ca/viewer/view/nvm2q5",
+    term: "1A",
+    basis: "Fall 2025 outline",
+    primarySource: { label: "Waterloo outline", url: "https://outline.uwaterloo.ca/viewer/view/nvm2q5" },
     summary:
       "Engineering calculus covering functions, limits, differentiation, optimization, integration, and polar coordinates.",
     overview:
@@ -124,8 +134,9 @@ export const COURSES: Course[] = [
     code: "MATH 115",
     slug: "math-115",
     title: "Linear Algebra for Engineering",
-    archivedTerm: "Fall 2025",
-    outlineUrl: "https://outline.uwaterloo.ca/viewer/view/nwc5g7",
+    term: "1A",
+    basis: "Fall 2025 outline",
+    primarySource: { label: "Waterloo outline", url: "https://outline.uwaterloo.ca/viewer/view/nwc5g7" },
     summary:
       "Vectors, systems of equations, matrices, subspaces, transformations, determinants, complex numbers, and eigenvalues.",
     overview:
@@ -194,8 +205,9 @@ export const COURSES: Course[] = [
     code: "CS 137",
     slug: "cs-137",
     title: "Programming Principles",
-    archivedTerm: "Fall 2025",
-    outlineUrl: "https://outline.uwaterloo.ca/viewer/view/nr4xfc",
+    term: "1A",
+    basis: "Fall 2025 outline",
+    primarySource: { label: "Waterloo outline", url: "https://outline.uwaterloo.ca/viewer/view/nr4xfc" },
     summary:
       "An intensive introduction to C programming, memory, pointers, modular design, data structures, and algorithm analysis.",
     overview:
@@ -252,8 +264,9 @@ export const COURSES: Course[] = [
     code: "CHE 102",
     slug: "che-102",
     title: "Chemistry for Engineers",
-    archivedTerm: "Fall 2025",
-    outlineUrl: "https://outline.uwaterloo.ca/viewer/view/nrnzsq",
+    term: "1A",
+    basis: "Fall 2025 outline",
+    primarySource: { label: "Waterloo outline", url: "https://outline.uwaterloo.ca/viewer/view/nrnzsq" },
     summary:
       "Engineering chemistry through stoichiometry, gases, kinetics, phase and chemical equilibrium, and electrochemistry.",
     overview:
@@ -311,8 +324,9 @@ export const COURSES: Course[] = [
     code: "SE 101",
     slug: "se-101",
     title: "Introduction to Methods of Software Engineering",
-    archivedTerm: "Fall 2025",
-    outlineUrl: "https://outline.uwaterloo.ca/viewer/view/ngqdux",
+    term: "1A",
+    basis: "Fall 2025 outline",
+    primarySource: { label: "Waterloo outline", url: "https://outline.uwaterloo.ca/viewer/view/ngqdux" },
     summary:
       "A project-driven introduction to software processes, teamwork, technical communication, professional practice, and development tools.",
     overview:
@@ -370,7 +384,264 @@ export const COURSES: Course[] = [
       "The archived outline explicitly required generative AI for this course; current instructors and assignment instructions determine acceptable use.",
     ],
   },
+  // ---------------------------------------------------------------------------
+  // 1B (Winter 2027). outline.uwaterloo.ca now requires a Waterloo login, so
+  // these guides are built from public sources only: the 2026-27 calendar,
+  // public course websites, and the published Winter 2027 class schedule.
+  // Anything we could not verify is left out and called out in gapsNote.
+  // ---------------------------------------------------------------------------
+  {
+    code: "CS 138",
+    slug: "cs-138",
+    title: "Introduction to Data Abstraction and Implementation",
+    term: "1B",
+    basis: "Winter 2026 course website and 2026–27 calendar",
+    primarySource: { label: "CS 138 course website", url: "https://student.cs.uwaterloo.ca/~cs138/index.shtml" },
+    extraSources: [
+      { label: "CS 138 lecture outline (course website)", url: "https://student.cs.uwaterloo.ca/~cs138/outline.shtml" },
+      { label: "2026–27 calendar entry", url: "https://uwaterloo.ca/academic-calendar/undergraduate-studies/catalog#/courses/SJcuF4mKn" },
+      { label: "Winter 2027 schedule (UW Flow)", url: "https://uwflow.com/course/cs138" },
+    ],
+    gapsNote:
+      "The official outline is behind a Waterloo login. If you can see the Winter 2027 outline, help us add learning outcomes and the late/AI policies.",
+    summary:
+      "CS 137's sequel in C++: classes, linked structures, trees, the memory model, templates and the basics of object-oriented design.",
+    overview:
+      "CS 138 picks up where CS 137 left off, switching from C to C++. The focus shifts from writing correct functions to designing abstractions: building stacks, queues, lists and trees yourself, deciding what belongs in an interface versus an implementation, and managing memory deliberately. The term ends with an introduction to inheritance, templates and the Standard Template Library.",
+    highlights: [
+      { label: "Language", value: "C++" },
+      { label: "Final exam", value: "50%" },
+      { label: "Midterm", value: "Thu Feb 25" },
+      { label: "Pass condition", value: "≥ 37.5/75 on exams" },
+    ],
+    topics: [
+      "Unix and programming-language concepts; C++ basics, types, I/O, string and vector",
+      "Stack, queue and priority-queue ADTs; linked and sorted linked lists",
+      "Trees, binary trees and binary search trees",
+      "The C/C++ memory model: pointers vs references, stack vs free store",
+      "Recursion vs iteration, time and space complexity, testing and debugging",
+      "Classes: interface vs implementation, construction and destruction, the adapter pattern",
+      "Inheritance, templates, the template method pattern and the STL",
+    ],
+    outcomes: [],
+    gradingSchemes: [
+      {
+        name: "Winter 2026 offering",
+        assessments: [
+          { name: "Assignments", weight: "25%", detail: "A0 is worth 0%; A1–A6 are weighted equally." },
+          { name: "Midterm", weight: "25%" },
+          { name: "Final exam", weight: "50%" },
+        ],
+        note: "You must score at least 37.5 out of 75 on the midterm and final combined to pass the course.",
+      },
+    ],
+    gradingNotes: [
+      "Assignments were submitted to Marmoset, which compiles, runs and tests your code automatically.",
+    ],
+    materials: [
+      "Optional: Absolute C++ (6th ed.) by Savitch. The course site says any good introductory C++ text will do.",
+      "Slides are posted on LEARN; questions go to the course Piazza.",
+    ],
+    workload: [
+      "The Winter 2027 schedule has two 80-minute lectures (Tue/Thu) plus a 50-minute Friday tutorial each week.",
+      "A handful of extra Monday lecture slots are scheduled (Jan 18, Feb 1, Mar 15).",
+      "The midterm is scheduled for Thursday, Feb 25, 10:30 a.m.–12:20 p.m.",
+      "Seven assignments (A0–A6) ran through the Winter 2026 term.",
+    ],
+    policies: [],
+  },
+  {
+    code: "ECE 124",
+    slug: "ece-124",
+    title: "Digital Circuits and Systems",
+    term: "1B",
+    basis: "2026–27 calendar and Winter 2027 class schedule",
+    primarySource: { label: "2026–27 calendar entry", url: "https://uwaterloo.ca/academic-calendar/undergraduate-studies/catalog#/courses/B1CutEmK2" },
+    extraSources: [{ label: "Winter 2027 schedule (UW Flow)", url: "https://uwflow.com/course/ece124" }],
+    gapsNote:
+      "The grading scheme, textbook and policies are only in the login-protected outline. If you have it, help fill them in.",
+    summary:
+      "How computers are built from logic: Boolean algebra, combinational and sequential circuits, hardware description languages and timing.",
+    overview:
+      "ECE 124 is SE's first look below the software. You start from number systems and Boolean algebra, learn to simplify and build combinational circuits, then move to sequential circuits that hold state. Designs are described in a hardware description language and tested in a biweekly lab.",
+    highlights: [
+      { label: "Units", value: "0.50" },
+      { label: "Labs", value: "5 × 3 hours" },
+      { label: "Midterm slot", value: "Fri Feb 26" },
+      { label: "Grading", value: "Not public yet" },
+    ],
+    topics: [
+      "Number systems and Boolean arithmetic",
+      "Boolean algebra and simplifying Boolean functions",
+      "Combinational circuits",
+      "Sequential circuits: design and implementation",
+      "Hardware description languages",
+      "Timing analysis and implementation technologies",
+    ],
+    outcomes: [],
+    gradingSchemes: [],
+    gradingNotes: [],
+    materials: [],
+    workload: [
+      "Three 50-minute lectures a week plus a weekly tutorial in the Winter 2027 schedule.",
+      "Five 3-hour labs, roughly every other week, starting in the first or second week of term.",
+      "Every lecture section has a 2-hour block on Friday, Feb 26, the week after Reading Week. That is most likely the midterm.",
+    ],
+    policies: [],
+  },
+  {
+    code: "ECE 140",
+    slug: "ece-140",
+    title: "Linear Circuits",
+    term: "1B",
+    basis: "2026–27 calendar and Winter 2027 class schedule",
+    primarySource: { label: "2026–27 calendar entry", url: "https://uwaterloo.ca/academic-calendar/undergraduate-studies/catalog#/courses/H1CuKNQF2" },
+    extraSources: [{ label: "Winter 2027 schedule (UW Flow)", url: "https://uwflow.com/course/ece140" }],
+    gapsNote:
+      "The grading scheme, textbook and lab policies are only in the login-protected outline. If you have it, help fill them in.",
+    summary:
+      "Analysing circuits with resistors, capacitors, inductors, sources and op-amps, plus your first formal lab reports.",
+    overview:
+      "ECE 140 teaches you to analyse linear circuits systematically, from Ohm's and Kirchhoff's laws through nodal and mesh analysis to op-amps, time response and sinusoidal steady state. It is also where you learn to prepare for, run and report on lab experiments.",
+    highlights: [
+      { label: "Units", value: "0.50" },
+      { label: "Labs", value: "5 × 3 hours" },
+      { label: "Midterm slot", value: "Tue Feb 23" },
+      { label: "Grading", value: "Not public yet" },
+    ],
+    topics: [
+      "Voltage, current, resistance, capacitance and inductance",
+      "Independent and dependent sources; Ohm's and Kirchhoff's laws",
+      "Nodal analysis, mesh analysis and circuit transformations",
+      "Operational amplifier circuits",
+      "Time response and sinusoidal steady-state response",
+      "Preparing for, conducting and reporting laboratory experiments",
+    ],
+    outcomes: [],
+    gradingSchemes: [],
+    gradingNotes: [],
+    materials: [],
+    workload: [
+      "Lectures several times a week plus a weekly tutorial block in the Winter 2027 schedule.",
+      "Five 3-hour labs, roughly every other week, starting in the second or third week of term.",
+      "Every lecture section has a 2-hour block on Tuesday, Feb 23, the week after Reading Week. That is most likely the midterm.",
+    ],
+    policies: [
+      "The calendar allows ECE 140 to be taken out of sequence if you need a reduced load. Talk to the SE office first.",
+    ],
+  },
+  {
+    code: "ECE 192",
+    slug: "ece-192",
+    title: "Engineering Economics and Impact on Society",
+    term: "1B",
+    basis: "2026–27 calendar and Winter 2027 class schedule",
+    primarySource: { label: "2026–27 calendar entry", url: "https://uwaterloo.ca/academic-calendar/undergraduate-studies/catalog#/courses/r1G4-q4Qtn" },
+    extraSources: [{ label: "Winter 2027 schedule (UW Flow)", url: "https://uwflow.com/course/ece192" }],
+    gapsNote:
+      "The grading scheme and policies are only in the login-protected outline. If you have it, help fill them in.",
+    summary:
+      "A quarter-credit course on the money side of engineering decisions and the wider impact of engineering projects.",
+    overview:
+      "ECE 192 covers the economics behind engineering choices, such as cash flow diagrams, present worth and rate of return, alongside real cases about the societal and environmental impact of engineering, including global energy supply and use.",
+    highlights: [
+      { label: "Units", value: "0.25" },
+      { label: "Focus", value: "Economics + impact" },
+      { label: "Tutorials", value: "About 5 dates" },
+      { label: "Grading", value: "Not public yet" },
+    ],
+    topics: [
+      "Cash flow diagrams and present worth",
+      "Quantifying impact costs",
+      "Rate of return analysis",
+      "Real-life engineering case studies",
+      "Energy supply scenarios, global energy use and the environment",
+      "Environmental impacts of engineering projects",
+    ],
+    outcomes: [],
+    gradingSchemes: [],
+    gradingNotes: [],
+    materials: [],
+    workload: [
+      "As a 0.25-unit course it meets less often: two lectures in most weeks, not every week.",
+      "Tutorials are scheduled on about five dates across the term rather than weekly.",
+    ],
+    policies: [
+      "The calendar allows ECE 192 to be taken out of sequence if you need a reduced load. Talk to the SE office first.",
+    ],
+  },
+  {
+    code: "MATH 119",
+    slug: "math-119",
+    title: "Calculus 2 for Engineering",
+    term: "1B",
+    basis: "2026–27 calendar and Winter 2027 class schedule",
+    primarySource: { label: "2026–27 calendar entry", url: "https://uwaterloo.ca/academic-calendar/undergraduate-studies/catalog#/courses/r1mF1K47Fh" },
+    extraSources: [{ label: "Winter 2027 schedule (UW Flow)", url: "https://uwflow.com/course/math119" }],
+    gapsNote:
+      "The grading scheme and textbook are only in the login-protected outline. If you have it, help fill them in.",
+    summary:
+      "Approximation, infinite series and multivariable calculus: the sequel to MATH 117.",
+    overview:
+      "MATH 119 builds on MATH 117 in three directions: approximating functions (Taylor polynomials, Newton's method), infinite and power series, and calculus in several variables, from partial derivatives and gradients to Lagrange multipliers and line integrals.",
+    highlights: [
+      { label: "Units", value: "0.50" },
+      { label: "Builds on", value: "MATH 117" },
+      { label: "Common midterm", value: "Mon Feb 22" },
+      { label: "Tutorial", value: "2 hours weekly" },
+    ],
+    topics: [
+      "Interpolation, Taylor polynomials and the remainder",
+      "Newton's method and the Landau order symbol",
+      "Taylor series, geometric series and convergence tests",
+      "Power series and applications",
+      "Partial derivatives, linear approximation and the differential",
+      "Gradient, directional derivative, optimization and Lagrange multipliers",
+      "Parametric curves, tangent and normal vectors, and line integrals",
+    ],
+    outcomes: [],
+    gradingSchemes: [],
+    gradingNotes: [],
+    materials: [],
+    workload: [
+      "Three 50-minute lectures a week plus a 2-hour weekly tutorial in the Winter 2027 schedule.",
+      "A few extra lecture slots are scheduled in some sections; check your own section in Quest.",
+      "The common midterm, shared by every section, is Monday, Feb 22, 2:30–4:20 p.m.",
+    ],
+    policies: [],
+  },
+  {
+    code: "SE 102",
+    slug: "se-102",
+    title: "Seminar",
+    term: "1B",
+    basis: "2026–27 calendar and Winter 2027 class schedule",
+    primarySource: { label: "2026–27 calendar entry", url: "https://uwaterloo.ca/academic-calendar/undergraduate-studies/catalog#/courses/Hyxt8FV7Kh" },
+    extraSources: [{ label: "Winter 2027 schedule (UW Flow)", url: "https://uwflow.com/course/se102" }],
+    summary:
+      "The whole cohort's weekly seminar slot. It carries no units, but it is a required part of the 1B term.",
+    overview:
+      "SE 102 is a zero-unit seminar with a single section for the whole class. The calendar describes it only as a \"General seminar\"; what each week covers is announced during the term.",
+    highlights: [
+      { label: "Units", value: "0.00" },
+      { label: "Meets", value: "Mondays" },
+      { label: "Time", value: "2:30–3:20 p.m." },
+      { label: "Sections", value: "One, whole cohort" },
+    ],
+    topics: [],
+    outcomes: [],
+    gradingSchemes: [],
+    gradingNotes: [],
+    materials: [],
+    workload: [
+      "One 50-minute meeting every Monday in the Winter 2027 schedule.",
+    ],
+    policies: [],
+  },
 ];
 
 export const getCourseBySlug = (slug: string) =>
   COURSES.find((course) => course.slug === slug);
+
+export const getCoursesForTerm = (term: CourseTerm) =>
+  COURSES.filter((course) => course.term === term);

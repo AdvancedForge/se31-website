@@ -4,30 +4,73 @@ import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
 import CourseCard from "../../components/CourseCard.astro";
 import PageIntro from "../../components/PageIntro.astro";
-import { COURSES } from "../../data/courses";
+import { COURSE_TERM_INFO, getCoursesForTerm } from "../../data/courses";
+
+const PROGRAM_URL = "https://uwaterloo.ca/academic-calendar/undergraduate-studies/catalog#/programs/H1zle10Cs3";
+
+const terms = [
+  {
+    term: "1B" as const,
+    intro: "Six courses plus one elective. These guides are built from public sources because Waterloo's outlines now require a login.",
+    note: "Built from the 2026–27 calendar, public course websites and the published Winter 2027 schedule. Grading for most courses isn't public yet; your outline on LEARN is the final word.",
+  },
+  {
+    term: "1A" as const,
+    intro: "The six first-term courses, summarized from archived Fall 2025 outlines.",
+    note: "These guides summarize Fall 2025 outlines. Content, grading, dates and policies can change, so always follow your current instructor and LEARN.",
+  },
+];
 ---
 
 <Layout
-  title="1A Courses — SE31 Nest"
-  description="A skimmable guide to the six first-term Software Engineering courses, based on archived Fall 2025 outlines."
+  title="Courses — SE31 Nest"
+  description="Skimmable guides to SE31's 1A and 1B courses: topics, grading, workload and where the information comes from."
 >
   <Navbar />
   <main id="main-content" tabindex="-1">
     <PageIntro
-      eyebrow="Courses · 1A foundation"
-      title="Your first term, course by course."
-      description="Get the essential topics, grading breakdown, workload, materials and policies for all six courses—then open the original Waterloo outline when you need the full source."
-    >
-      <div class="quiet-note mt-7 max-w-4xl text-sm leading-6">
-        <strong class="font-bold">Archived reference:</strong> These guides summarize Fall 2025 outlines. Course content, grading, dates and policies can change, so always follow your current instructor and LEARN.
-      </div>
-    </PageIntro>
+      eyebrow="Courses · First year"
+      title="First year, course by course."
+      description="Get the essential topics, grading, workload and materials for each course, then open the original source when you need the full detail."
+    />
 
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8" aria-label="First-term course guides">
-      <div class="cozy-panel grid overflow-hidden md:grid-cols-2">
-        {COURSES.map((course, index) => <CourseCard course={course} index={index} total={COURSES.length} />)}
-      </div>
-    </section>
+    {terms.map(({ term, intro, note }) => {
+      const courses = getCoursesForTerm(term);
+      const info = COURSE_TERM_INFO[term];
+      return (
+        <section id={`term-${term.toLowerCase()}`} class="mx-auto max-w-7xl scroll-mt-24 px-4 py-10 sm:px-6 sm:py-14 lg:px-8" aria-labelledby={`term-${term}-heading`}>
+          <p class="text-sm font-bold text-teal-deep dark:text-sky">{info.season}</p>
+          <h2 id={`term-${term}-heading`} class="mt-1 text-3xl font-semibold text-ink dark:text-paper sm:text-4xl">{info.name} courses</h2>
+          <p class="mt-3 max-w-3xl leading-7 text-muted dark:text-paper/75">{intro}</p>
+          <div class="quiet-note mt-5 max-w-4xl text-sm leading-6">{note}</div>
+
+          <div class="cozy-panel mt-8 grid overflow-hidden md:grid-cols-2">
+            {courses.map((course, index) => <CourseCard course={course} index={index} total={courses.length} />)}
+          </div>
+
+          {term === "1B" && (
+            <div class="cozy-panel mt-6 p-6 sm:p-7">
+              <h3 class="text-2xl font-semibold text-ink dark:text-paper">Your 1B elective</h3>
+              <p class="mt-3 leading-7 text-muted dark:text-paper/75">
+                1B includes one approved elective. Across the degree, SE requires 12 approved electives, and the 1B slot can count toward any of these:
+              </p>
+              <ul class="mt-4 space-y-2 leading-7 text-muted dark:text-paper/75">
+                <li class="flex gap-3"><span aria-hidden="true" class="text-teal-deep dark:text-sky">•</span><span><strong class="text-ink dark:text-paper">Communication requirement</strong> (e.g. ENGL 109, ENGL 119, COMMST 100). It needs at least 60% and must be done before you enrol in 3A.</span></li>
+                <li class="flex gap-3"><span aria-hidden="true" class="text-teal-deep dark:text-sky">•</span><span><strong class="text-ink dark:text-paper">Complementary studies</strong>: one course from List A and one from List C.</span></li>
+                <li class="flex gap-3"><span aria-hidden="true" class="text-teal-deep dark:text-sky">•</span><span><strong class="text-ink dark:text-paper">Natural science</strong>: three courses in total. ECE 106, PHYS 122 and CHEM 123 are on the list.</span></li>
+                <li class="flex gap-3"><span aria-hidden="true" class="text-teal-deep dark:text-sky">•</span><span><strong class="text-ink dark:text-paper">Free electives</strong>: two courses from any 0.5-unit course.</span></li>
+              </ul>
+              <p class="mt-4 text-sm leading-6 text-muted dark:text-paper/70">
+                Technical electives can't be taken before 3A. Promotion also requires at least a 60% cumulative average and a 60% term average.
+              </p>
+              <a href={PROGRAM_URL} target="_blank" rel="noopener noreferrer" class="brand-text-link mt-4 inline-block font-bold text-teal-deep dark:text-sky">
+                SE degree requirements (2026–27 calendar) ↗
+              </a>
+            </div>
+          )}
+        </section>
+      );
+    })}
   </main>
   <Footer />
 </Layout>

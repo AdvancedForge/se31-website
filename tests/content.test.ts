@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { COURSES, COURSE_TERM_INFO, getCoursesForTerm } from "../src/data/courses.ts";
 import { DEADLINES } from "../src/data/deadlines.ts";
 import { QUICK_LAUNCH, RESOURCES } from "../src/data/resources.ts";
 import { SITE_CONFIG } from "../src/data/siteConfig.ts";
@@ -45,4 +46,23 @@ test("site ownership points to the canonical AdvancedForge locations", () => {
 test("site identity uses the SE31 Nest brand", () => {
   assert.equal(SITE_CONFIG.siteTitle, "SE31 Nest");
   assert.equal(SITE_CONFIG.tagline, "Our cohort, all in one place.");
+});
+
+test("course guides have unique slugs, a known term, and valid sources", () => {
+  const slugs = COURSES.map((course) => course.slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+
+  for (const course of COURSES) {
+    assert.ok(course.term in COURSE_TERM_INFO, `${course.code} has an unknown term`);
+    for (const source of [course.primarySource, ...(course.extraSources ?? [])]) {
+      assert.equal(new URL(source.url).protocol, "https:", `${course.code}: ${source.label} should use HTTPS`);
+    }
+    assert.equal(course.highlights.length, 4, `${course.code} highlight grid is laid out for four items`);
+  }
+});
+
+test("each first-year term lists its required courses", () => {
+  const codes = (term: "1A" | "1B") => getCoursesForTerm(term).map((course) => course.code).sort();
+  assert.deepEqual(codes("1A"), ["CHE 102", "CS 137", "MATH 115", "MATH 117", "MATH 135", "SE 101"]);
+  assert.deepEqual(codes("1B"), ["CS 138", "ECE 124", "ECE 140", "ECE 192", "MATH 119", "SE 102"]);
 });
