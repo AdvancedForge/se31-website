@@ -4,8 +4,11 @@ on:
   push:
     branches:
       - main
+  # Deadline statuses are computed in the browser, so the site no longer needs
+  # a daily rebuild. This is only a safety-net refresh (footer year, build-time
+  # fallbacks for visitors without JavaScript): 05:17 UTC every 5th day.
   schedule:
-    - cron: "17 05 * * *"
+    - cron: "17 5 */5 * *"
   workflow_dispatch:
 
 concurrency:
@@ -13,11 +16,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Publishes through GitHub Pages' Actions source: the built site is uploaded as
+  # an artifact, so deploys create no commits and no gh-pages branch.
+  # Requires Settings -> Pages -> Source: "GitHub Actions".
   deploy:
     name: Deploy to GitHub Pages
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
@@ -43,9 +54,11 @@ jobs:
         env:
           BASE_URL: "/se31-website/"
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@373f7f263a76c20808c831209c920827a82a2847 # v3
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          force_orphan: true
+          path: ./dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

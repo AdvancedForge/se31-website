@@ -82,11 +82,26 @@ export function getDeadlineStatus(
   deadline: Deadline,
   now: Date = new Date(),
 ): DeadlineStatus {
-  const nowTime = now.getTime();
-  const startTime = getDeadlineStartTime(deadline);
-  const endTime = getDeadlineEndTime(deadline);
+  return getStatusFromTimes(
+    deadline.deadlineType,
+    getDeadlineStartTime(deadline),
+    getDeadlineEndTime(deadline),
+    now.getTime(),
+  );
+}
 
-  if (deadline.deadlineType === "action") {
+/**
+ * Pure status rule shared by the build and the browser. Pages embed each
+ * deadline's start/end timestamps so visitors always see a current status,
+ * without needing the site to be rebuilt as dates pass.
+ */
+export function getStatusFromTimes(
+  deadlineType: Deadline["deadlineType"],
+  startTime: number,
+  endTime: number,
+  nowTime: number,
+): DeadlineStatus {
+  if (deadlineType === "action") {
     return nowTime <= endTime ? "upcoming" : "past";
   }
 

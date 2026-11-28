@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import type { Deadline } from "../src/data/types.ts";
-import { getDeadlineStatus } from "../src/utils/date.ts";
+import { getDeadlineStatus, getStatusFromTimes } from "../src/utils/date.ts";
 
 function makeDeadline(overrides: Partial<Deadline>): Deadline {
   return {
@@ -78,4 +78,15 @@ test("impossible date-only values are rejected", () => {
   const deadline = makeDeadline({ startDate: "2026-02-30" });
 
   assert.throws(() => getDeadlineStatus(deadline), /Invalid deadline date/);
+});
+
+test("getStatusFromTimes matches the browser-side rule used by liveDeadlines", () => {
+  const start = Date.parse("2027-02-13T05:00:00Z");
+  const end = Date.parse("2027-02-22T04:59:59Z");
+  assert.equal(getStatusFromTimes("event", start, end, start - 1), "upcoming");
+  assert.equal(getStatusFromTimes("event", start, end, start), "ongoing");
+  assert.equal(getStatusFromTimes("event", start, end, end), "ongoing");
+  assert.equal(getStatusFromTimes("event", start, end, end + 1), "past");
+  assert.equal(getStatusFromTimes("action", start, end, end), "upcoming");
+  assert.equal(getStatusFromTimes("action", start, end, end + 1), "past");
 });
