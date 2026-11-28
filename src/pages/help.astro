@@ -1,0 +1,90 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { CONTACT_GROUPS, CONTACTS_LAST_VERIFIED, URGENT_HELP, type ContactEntry } from "../data/contacts";
+import { formatTorontoDate } from "../utils/date";
+
+// Phone numbers become tel: links; everything else is plain copyable text.
+function lineHref(line: string): string | undefined {
+  if (/^\S+@\S+$/.test(line)) return undefined;
+  const digits = line.replace(/[^\d]/g, "");
+  if (/^[\d\s-]+$/.test(line) && digits.length >= 3) return `tel:${digits}`;
+  return undefined;
+}
+
+const entryKey = (entry: ContactEntry) => entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+---
+
+<Layout
+  title="Help & contacts — SE31 Nest"
+  description="Who to contact as an SE31 student: the SE office, SE spaces, declaring absences, counselling, accessibility, co-op and urgent help."
+>
+  <Navbar />
+  <main id="main-content" tabindex="-1">
+    <PageIntro
+      eyebrow="Help · Contacts and support"
+      title="Who to ask, and where to go."
+      description="The people and places SE students actually need, from course problems to a rough week."
+    >
+      <nav aria-label="On this page" class="mt-7 flex flex-wrap gap-2">
+        <a href="#urgent" class="brand-button-secondary">Urgent help</a>
+        {CONTACT_GROUPS.map((group) => (
+          <a href={`#${group.id}`} class="brand-button-secondary">{group.heading}</a>
+        ))}
+      </nav>
+    </PageIntro>
+
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <section id="urgent" class="scroll-mt-24 rounded-3xl border-2 border-signal bg-signal/15 p-5 sm:p-7" aria-labelledby="urgent-heading">
+        <h2 id="urgent-heading" class="text-2xl font-semibold text-ink dark:text-paper">Need help right now?</h2>
+        <p class="mt-1 text-sm leading-6 text-ink dark:text-paper/85">These are free and available 24/7.</p>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {URGENT_HELP.map((entry) => (
+            <li class="rounded-2xl bg-panel p-4 dark:bg-night">
+              <p class="font-semibold text-ink dark:text-paper">{entry.title}</p>
+              <p class="mt-1 text-sm text-muted dark:text-paper/70">{entry.detail}</p>
+              {entry.lines?.map((line) => {
+                const href = lineHref(line);
+                return href
+                  ? <a href={href} class="brand-text-link mt-2 block text-lg font-bold text-teal-deep dark:text-sky">{line}</a>
+                  : <p class="mt-2 text-lg font-bold text-ink dark:text-paper">{line}</p>;
+              })}
+            </li>
+          ))}
+        </ul>
+        <a href={URGENT_HELP[0].url} target="_blank" rel="noopener noreferrer" class="brand-text-link mt-5 inline-block text-sm font-bold text-ink dark:text-paper">All after-hours options ↗</a>
+      </section>
+
+      {CONTACT_GROUPS.map((group) => (
+        <section id={group.id} class="mt-14 scroll-mt-24" aria-labelledby={`${group.id}-heading`}>
+          <h2 id={`${group.id}-heading`} class="text-3xl font-semibold text-ink dark:text-paper">{group.heading}</h2>
+          <p class="mt-2 max-w-3xl leading-7 text-muted dark:text-paper/75">{group.intro}</p>
+          <ul class="mt-5 grid gap-4 md:grid-cols-2">
+            {group.entries.map((entry) => (
+              <li id={entryKey(entry)} class="cozy-panel flex flex-col p-5">
+                <h3 class="text-lg font-semibold text-ink dark:text-paper">{entry.title}</h3>
+                <p class="mt-2 flex-grow text-sm leading-6 text-muted dark:text-paper/75">{entry.detail}</p>
+                {entry.lines && (
+                  <ul class="mt-3 space-y-0.5 text-sm font-bold text-ink dark:text-paper">
+                    {entry.lines.map((line) => {
+                      const href = lineHref(line);
+                      return <li>{href ? <a href={href} class="brand-text-link">{line}</a> : line}</li>;
+                    })}
+                  </ul>
+                )}
+                <a href={entry.url} target="_blank" rel="noopener noreferrer" class="brand-text-link mt-3 text-sm font-bold text-teal-deep dark:text-sky">{entry.linkLabel} ↗</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <p class="mt-14 text-xs font-semibold text-muted dark:text-paper/65">
+        Unofficial and student-maintained. Checked against Waterloo's pages on {formatTorontoDate(CONTACTS_LAST_VERIFIED)}. Spot something out of date? Please let us know through the contribute page.
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
