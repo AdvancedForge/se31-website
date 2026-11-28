@@ -214,3 +214,23 @@
     transition-duration: 0ms;
   }
 }
+
+/*
+ * Live deadline status. Kept outside @layer on purpose: unlayered rules beat
+ * Tailwind's utility layer, so these win over the card's default colours.
+ * data-status is set at build time and corrected in the browser by
+ * src/scripts/liveDeadlines.ts.
+ */
+.deadline-card[data-status="past"] .deadline-dim {
+  color: var(--color-muted);
+}
+
+.dark .deadline-card[data-status="past"] .deadline-dim {
+  color: color-mix(in oklab, var(--color-paper) 62%, transparent);
+}
+
+.deadline-card:not([data-status="ongoing"]) .deadline-when-ongoing,
+.deadline-card[data-status="past"] .deadline-when-active,
+.deadline-card:not([data-status="upcoming"]) .deadline-when-upcoming {
+  display: none;
+}

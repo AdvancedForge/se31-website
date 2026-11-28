@@ -4,8 +4,11 @@ on:
   push:
     branches:
       - main
+  # Deadline statuses are computed in the browser, so the site no longer needs
+  # a daily rebuild. This is only a safety-net refresh (footer year, build-time
+  # fallbacks for visitors without JavaScript): 05:17 UTC every 5th day.
   schedule:
-    - cron: "17 05 * * *"
+    - cron: "17 5 */5 * *"
   workflow_dispatch:
 
 concurrency:

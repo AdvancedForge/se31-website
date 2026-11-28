@@ -6,6 +6,8 @@ interface Props {
   linkLabel: string;
   tone?: "lime" | "sky" | "amber";
   external?: boolean;
+  /** Labels the browser swaps between as a dated item starts (see liveDeadlines.ts). */
+  liveLabels?: { upcoming: string; ongoing: string };
 }
 
 const {
@@ -15,6 +17,7 @@ const {
   linkLabel,
   tone = "lime",
   external = false,
+  liveLabels,
 } = Astro.props;
 
 const toneClasses = {
@@ -27,7 +30,11 @@ const toneClasses = {
 <article class="flex h-full flex-col p-6 sm:p-7">
   <p class="mb-3 flex items-center gap-2 text-sm font-bold text-teal-deep dark:text-sky">
     <span class={`h-2.5 w-2.5 rounded-full ${toneClasses[tone]}`} aria-hidden="true"></span>
-    {label}
+    <span
+      data-now-label={liveLabels ? "" : undefined}
+      data-label-upcoming={liveLabels?.upcoming}
+      data-label-ongoing={liveLabels?.ongoing}
+    >{label}</span>
   </p>
   <h3 class="text-xl font-semibold leading-tight text-ink dark:text-paper sm:text-2xl">
     {title}

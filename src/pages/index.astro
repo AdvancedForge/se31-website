@@ -12,6 +12,7 @@ import { SECTION_GROUPS, SPECIAL_MEETINGS, TIMETABLE_META } from "../data/timeta
 import {
   formatTorontoDate,
   formatTorontoDateTime,
+  getDeadlineEndTime,
   getDeadlineStartTime,
   getDeadlineStatus,
 } from "../utils/date";
@@ -23,8 +24,20 @@ const currentDeadlines = DEADLINES
   .filter((deadline) => getDeadlineStatus(deadline, now) !== "past")
   .sort((a, b) => getDeadlineStartTime(a) - getDeadlineStartTime(b));
 
-const nextMilestone = currentDeadlines.find((deadline) => deadline.deadlineType === "event");
-const nextAction = currentDeadlines.find((deadline) => deadline.deadlineType === "action");
+// Every not-yet-past item is rendered as a candidate; the first one is shown by
+// default and liveDeadlines.ts picks the right one in the browser, so the
+// "Right now" panel stays current between deploys.
+const milestoneCandidates = currentDeadlines.filter((deadline) => deadline.deadlineType === "event");
+const actionCandidates = currentDeadlines.filter((deadline) => deadline.deadlineType === "action");
+
+const candidateAttrs = (deadline: (typeof DEADLINES)[number], index: number) => ({
+  "data-now-candidate": "",
+  "data-type": deadline.deadlineType,
+  "data-start": getDeadlineStartTime(deadline),
+  "data-end": getDeadlineEndTime(deadline),
+  hidden: index !== 0,
+  class: "h-full",
+});
 
 
 const shortcutDefinitions = [
@@ -106,53 +119,64 @@ const officialShortcuts = shortcutDefinitions.flatMap((definition) => {
         />
 
         <div class="cozy-panel mt-8 overflow-hidden divide-y divide-teal-deep/10 lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0 dark:divide-sky/15">
-          {nextMilestone ? (
-            <NowCard
-              label={getDeadlineStatus(nextMilestone, now) === "ongoing" ? "Happening now" : "Next milestone"}
-              title={nextMilestone.title}
-              href={nextMilestone.sourceUrl}
-              linkLabel="Check the official source"
-              tone="sky"
-              external
-            >
-              <p class="font-semibold text-ink dark:text-paper">{formatTorontoDateTime(nextMilestone.startDate)}</p>
-              <p class="mt-2">{nextMilestone.description}</p>
-              <p slot="meta" class="text-xs font-semibold text-muted dark:text-paper/70">
-                Source checked {formatTorontoDate(nextMilestone.lastVerified)}
-              </p>
-            </NowCard>
-          ) : (
-            <NowCard
-              label="Next milestone"
-              title="Nothing upcoming is currently listed."
-              href="https://uwaterloo.ca/important-dates/undergraduate"
-              linkLabel="Check Waterloo’s dates"
-              tone="sky"
-              external
-            >
-              <p>Use Waterloo’s official undergraduate dates before making plans.</p>
-            </NowCard>
-          )}
+          <div data-now-slot>
+            {milestoneCandidates.map((milestone, index) => (
+              <div {...candidateAttrs(milestone, index)}>
+                <NowCard
+                  label={getDeadlineStatus(milestone, now) === "ongoing" ? "Happening now" : "Next milestone"}
+                  liveLabels={{ upcoming: "Next milestone", ongoing: "Happening now" }}
+                  title={milestone.title}
+                  href={milestone.sourceUrl}
+                  linkLabel="Check the official source"
+                  tone="sky"
+                  external
+                >
+                  <p class="font-semibold text-ink dark:text-paper">{formatTorontoDateTime(milestone.startDate)}</p>
+                  <p class="mt-2">{milestone.description}</p>
+                  <p slot="meta" class="text-xs font-semibold text-muted dark:text-paper/70">
+                    Source checked {formatTorontoDate(milestone.lastVerified)}
+                  </p>
+                </NowCard>
+              </div>
+            ))}
+            <div data-now-fallback hidden={milestoneCandidates.length > 0} class="h-full">
+              <NowCard
+                label="Next milestone"
+                title="Nothing upcoming is currently listed."
+                href="https://uwaterloo.ca/important-dates/undergraduate"
+                linkLabel="Check Waterloo’s dates"
+                tone="sky"
+                external
+              >
+                <p>Use Waterloo’s official undergraduate dates before making plans.</p>
+              </NowCard>
+            </div>
+          </div>
 
-          {nextAction ? (
-            <NowCard
-              label="Next action"
-              title={nextAction.title}
-              href={`${base}deadlines`}
-              linkLabel="See all deadlines"
-              tone="lime"
-            >
-              <p class="font-semibold text-ink dark:text-paper">{formatTorontoDateTime(nextAction.startDate)}</p>
-              <p class="mt-2">{nextAction.description}</p>
-              <p slot="meta" class="text-xs font-semibold text-muted dark:text-paper/70">
-                {nextAction.priority === "high" ? "High priority" : "Action required"} · Source checked {formatTorontoDate(nextAction.lastVerified)}
-              </p>
-            </NowCard>
-          ) : (
-            <NowCard label="Next action" title="Nothing currently needs action." href={`${base}deadlines`} linkLabel="Review all dates" tone="lime">
-              <p>There is no action item in our current verified list.</p>
-            </NowCard>
-          )}
+          <div data-now-slot>
+            {actionCandidates.map((action, index) => (
+              <div {...candidateAttrs(action, index)}>
+                <NowCard
+                  label="Next action"
+                  title={action.title}
+                  href={`${base}deadlines`}
+                  linkLabel="See all deadlines"
+                  tone="lime"
+                >
+                  <p class="font-semibold text-ink dark:text-paper">{formatTorontoDateTime(action.startDate)}</p>
+                  <p class="mt-2">{action.description}</p>
+                  <p slot="meta" class="text-xs font-semibold text-muted dark:text-paper/70">
+                    {action.priority === "high" ? "High priority" : "Action required"} · Source checked {formatTorontoDate(action.lastVerified)}
+                  </p>
+                </NowCard>
+              </div>
+            ))}
+            <div data-now-fallback hidden={actionCandidates.length > 0} class="h-full">
+              <NowCard label="Next action" title="Nothing currently needs action." href={`${base}deadlines`} linkLabel="Review all dates" tone="lime">
+                <p>There is no action item in our current verified list.</p>
+              </NowCard>
+            </div>
+          </div>
 
           <NowCard
             label="Timetable status"
@@ -270,3 +294,7 @@ const officialShortcuts = shortcutDefinitions.flatMap((definition) => {
   </main>
   <Footer />
 </Layout>
+
+<script>
+  import "../scripts/liveDeadlines";
+</script>
