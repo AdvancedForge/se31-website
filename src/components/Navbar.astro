@@ -6,14 +6,42 @@ import ThemeToggle from "./ThemeToggle.astro";
 
 const base = import.meta.env.BASE_URL;
 
-const navLinks = [
-  { name: "Courses", href: "courses" },
-  { name: "Deadlines", href: "deadlines" },
-  { name: "Timetable", href: "timetable", badge: TIMETABLE_META.term },
-  { name: "Co-op", href: "co-op" },
-  { name: "Resources", href: "resources" },
-  { name: "Help", href: "help" },
-  { name: "Contribute", href: "contribute" },
+interface NavLink {
+  name: string;
+  href: string;
+  badge?: string;
+  description: string;
+}
+
+const navGroups: Array<{ id: string; name: string; links: NavLink[] }> = [
+  {
+    id: "students",
+    name: "Students",
+    links: [
+      { name: "Courses", href: "courses", description: "1A and 1B course guides" },
+      { name: "Deadlines", href: "deadlines", description: "Dates and calendar feed" },
+      { name: "Timetable", href: "timetable", badge: TIMETABLE_META.term, description: "Your week, by section" },
+    ],
+  },
+  {
+    id: "toolkit",
+    name: "Toolkit",
+    links: [
+      { name: "Co-op", href: "co-op", description: "Your first job search" },
+      { name: "Links", href: "resources", description: "Waterloo tools and references" },
+      { name: "Help", href: "help", description: "Who to contact" },
+    ],
+  },
+  {
+    id: "community",
+    name: "Community",
+    links: [
+      { name: "Announcements", href: "announcements", description: "Cohort updates" },
+      { name: "Projects", href: "projects", description: "Things we've built" },
+      { name: "Tips", href: "tips", description: "What we wish we knew" },
+      { name: "Contribute", href: "contribute", description: "Help improve the site" },
+    ],
+  },
 ];
 
 const normalizePath = (path: string) => path.replace(/\/$/, "");
@@ -22,6 +50,7 @@ const isActiveLink = (href: string) => {
   const linkPath = normalizePath(`${base}${href}`);
   return currentPath === linkPath || currentPath.startsWith(`${linkPath}/`);
 };
+const isActiveGroup = (links: NavLink[]) => links.some((link) => isActiveLink(link.href));
 ---
 
 <header class="sticky top-0 z-50 border-b border-brown/5 bg-mist/95 shadow-[0_6px_24px_rgb(53_111_114_/_0.06)] backdrop-blur-md dark:border-sky/10 dark:bg-night/95">
@@ -63,24 +92,51 @@ const isActiveLink = (href: string) => {
       class="hidden w-full pt-4 lg:flex lg:w-auto lg:flex-grow lg:items-center lg:pt-0"
     >
       <div class="flex flex-col gap-1 border-t border-teal-deep/15 pt-3 lg:ml-8 lg:flex-grow lg:flex-row lg:items-center lg:gap-1 lg:border-0 lg:pt-0 dark:border-sky/15">
-        {navLinks.map((link) => (
-          <a
-            href={`${base}${link.href}`}
-            aria-current={isActiveLink(link.href) ? "page" : undefined}
-            class:list={[
-              "inline-flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-ink transition-colors focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brown dark:focus-visible:outline-hardhat",
-              isActiveLink(link.href)
-                ? "bg-paper/90 text-ink shadow-[0_4px_14px_rgb(53_111_114_/_0.08)] dark:bg-sky/15 dark:text-paper"
-                : "hover:bg-sky/25 dark:text-paper dark:hover:bg-sky/10",
-            ]}
-          >
-            {link.name}
-            {link.badge && (
-              <span class="inline-flex items-center gap-1 text-[0.64rem] font-bold text-brown dark:text-hardhat">
-                <span class="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true"></span>{link.badge}
-              </span>
-            )}
-          </a>
+        {navGroups.map((group) => (
+          <div class="nav-group relative" data-nav-group>
+            <p class="px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-teal-deep lg:hidden dark:text-sky">{group.name}</p>
+            <button
+              type="button"
+              class:list={[
+                "hidden min-h-11 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold text-ink transition-colors focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brown lg:inline-flex dark:text-paper dark:focus-visible:outline-hardhat",
+                isActiveGroup(group.links)
+                  ? "bg-paper/90 shadow-[0_4px_14px_rgb(53_111_114_/_0.08)] dark:bg-sky/15"
+                  : "hover:bg-sky/25 dark:hover:bg-sky/10",
+              ]}
+              aria-expanded="false"
+              aria-controls={`nav-menu-${group.id}`}
+              data-nav-trigger
+            >
+              {group.name}
+              <svg class="nav-chevron h-3.5 w-3.5 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <ul id={`nav-menu-${group.id}`} class="nav-menu flex flex-col gap-0.5">
+              {group.links.map((link) => (
+                <li>
+                  <a
+                    href={`${base}${link.href}`}
+                    aria-current={isActiveLink(link.href) ? "page" : undefined}
+                    class:list={[
+                      "flex min-h-11 flex-col justify-center rounded-xl px-3 py-2 text-sm font-semibold text-ink transition-colors focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-brown dark:text-paper dark:focus-visible:outline-hardhat",
+                      isActiveLink(link.href) ? "bg-sky/30 dark:bg-sky/15" : "hover:bg-sky/25 dark:hover:bg-sky/10",
+                    ]}
+                  >
+                    <span class="inline-flex items-center gap-2">
+                      {link.name}
+                      {link.badge && (
+                        <span class="inline-flex items-center gap-1 text-[0.64rem] font-bold text-brown dark:text-hardhat">
+                          <span class="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true"></span>{link.badge}
+                        </span>
+                      )}
+                    </span>
+                    <span class="hidden text-xs font-medium text-muted lg:block dark:text-paper/65">{link.description}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
 
@@ -129,8 +185,42 @@ const isActiveLink = (href: string) => {
     setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
   });
 
+  const groups = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-group]"));
+
+  const setGroupOpen = (group: HTMLElement, isOpen: boolean) => {
+    group.toggleAttribute("data-open", isOpen);
+    group.querySelector("[data-nav-trigger]")?.setAttribute("aria-expanded", String(isOpen));
+  };
+  const closeAllGroups = (except?: HTMLElement) => {
+    groups.forEach((group) => { if (group !== except) setGroupOpen(group, false); });
+  };
+
+  groups.forEach((group) => {
+    const trigger = group.querySelector<HTMLButtonElement>("[data-nav-trigger]");
+    trigger?.addEventListener("click", () => {
+      const willOpen = !group.hasAttribute("data-open");
+      closeAllGroups(group);
+      setGroupOpen(group, willOpen);
+    });
+    // Close when keyboard focus moves out of the group.
+    group.addEventListener("focusout", (event) => {
+      const next = (event as FocusEvent).relatedTarget as Node | null;
+      if (!next || !group.contains(next)) setGroupOpen(group, false);
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as Node;
+    if (!groups.some((group) => group.contains(target))) closeAllGroups();
+  });
+
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+    if (event.key !== "Escape") return;
+    const openGroup = groups.find((group) => group.hasAttribute("data-open"));
+    if (openGroup) {
+      setGroupOpen(openGroup, false);
+      openGroup.querySelector<HTMLButtonElement>("[data-nav-trigger]")?.focus();
+    } else if (toggle?.getAttribute("aria-expanded") === "true") {
       setMenuOpen(false);
       toggle.focus();
     }

@@ -1,7 +1,6 @@
 import type { Project } from "./types";
 
 // Projects should only be published with the contributors' consent and working links.
-// The showcase remains hidden from primary navigation until genuine submissions arrive.
 export const PROJECTS: Project[] = [];
 
 // Example of an empty array with comments for production readiness:

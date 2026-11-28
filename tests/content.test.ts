@@ -5,6 +5,7 @@ import { COURSES, COURSE_TERM_INFO, getCoursesForTerm } from "../src/data/course
 import { COOP_FACTS, COOP_HELP, COOP_STEPS } from "../src/data/coop.ts";
 import { CONTACT_GROUPS, URGENT_HELP } from "../src/data/contacts.ts";
 import { DEADLINES } from "../src/data/deadlines.ts";
+import { TIP_TOPICS, TIPS } from "../src/data/tips.ts";
 import { QUICK_LAUNCH, RESOURCES } from "../src/data/resources.ts";
 import { SITE_CONFIG } from "../src/data/siteConfig.ts";
 
@@ -84,4 +85,18 @@ test("co-op and contact pages cite valid HTTPS sources", () => {
 
 test("the co-op page has dated co-op deadlines to show", () => {
   assert.ok(DEADLINES.filter((deadline) => deadline.category === "co-op").length >= 5);
+});
+
+test("tips use known topics and internal sources point at real pages", () => {
+  const pages = ["timetable", "courses", "co-op", "help", "deadlines"];
+  for (const tip of TIPS) {
+    assert.ok(TIP_TOPICS.includes(tip.topic), tip.text);
+    if (tip.source && !/^https?:/.test(tip.source.url)) {
+      const page = tip.source.url.split(/[/#]/)[0];
+      assert.ok(pages.includes(page), `${tip.source.url} is not a known page`);
+      if (page === "courses" && tip.source.url.startsWith("courses/")) {
+        assert.ok(COURSES.some((course) => `courses/${course.slug}` === tip.source!.url), tip.source.url);
+      }
+    }
+  }
 });
