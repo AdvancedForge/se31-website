@@ -30,8 +30,8 @@ const base = import.meta.env.BASE_URL;
     <a href={`${base}courses/${course.slug}`} class="brand-text-link font-bold text-teal-deep dark:text-sky">
       Read course guide →
     </a>
-    <a href={course.outlineUrl} target="_blank" rel="noopener noreferrer" class="brand-text-link font-semibold text-muted dark:text-paper/70">
-      Waterloo outline ↗
+    <a href={course.primarySource.url} target="_blank" rel="noopener noreferrer" class="brand-text-link font-semibold text-muted dark:text-paper/70">
+      {course.primarySource.label} ↗
     </a>
   </div>
 </article>

@@ -49,12 +49,26 @@ export interface CourseHighlight {
   value: string;
 }
 
+export type CourseTerm = "1A" | "1B";
+
+export interface CourseSource {
+  label: string;
+  url: string;
+}
+
 export interface Course {
   code: string;
   slug: string;
   title: string;
-  archivedTerm: string;
-  outlineUrl: string;
+  term: CourseTerm;
+  /** Completes "Based on the …", e.g. "Fall 2025 outline". */
+  basis: string;
+  /** The main "read the original" link shown on cards and the guide header. */
+  primarySource: CourseSource;
+  /** Every other source this guide draws on. */
+  extraSources?: CourseSource[];
+  /** Shown as a call for contributors when part of the guide can't be verified publicly yet. */
+  gapsNote?: string;
   summary: string;
   overview: string;
   highlights: CourseHighlight[];
