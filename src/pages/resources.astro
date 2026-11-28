@@ -26,7 +26,7 @@ const quickLaunchResources = QUICK_LAUNCH.flatMap((item) => {
     >
       {quickLaunchResources.length > 0 && (
         <nav
-          class="mt-5 flex max-w-6xl flex-col gap-2 rounded-2xl bg-feather/85 p-2.5 shadow-[0_10px_28px_rgb(72_48_31_/_0.08)] backdrop-blur-sm lg:flex-row lg:items-center"
+          class="mt-4 flex max-w-6xl flex-col gap-2 rounded-2xl bg-feather/85 p-2.5 shadow-[0_10px_28px_rgb(72_48_31_/_0.08)] backdrop-blur-sm lg:flex-row lg:items-center"
           aria-labelledby="quick-launch-heading"
         >
           <div class="shrink-0 px-2 py-1 sm:w-32">
@@ -61,11 +61,11 @@ const quickLaunchResources = QUICK_LAUNCH.flatMap((item) => {
       </div>
     </PageIntro>
 
-    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       {allCategories.length > 0 ? (
         allCategories.map(category => (
-          <section class="mb-8 last:mb-0" aria-labelledby={categoryId(category)}>
-            <h2 id={categoryId(category)} class="mb-5 text-2xl font-semibold capitalize text-ink dark:text-paper">{category}</h2>
+          <section class="mb-6 last:mb-0" aria-labelledby={categoryId(category)}>
+            <h2 id={categoryId(category)} class="mb-3 text-xl font-semibold capitalize text-ink dark:text-paper">{category}</h2>
             <div class="cozy-panel divide-y divide-teal-deep/10 overflow-hidden dark:divide-sky/15">
               {RESOURCES.filter(r => r.category === category).map(resource => (
                 <ResourceCard resource={resource} />

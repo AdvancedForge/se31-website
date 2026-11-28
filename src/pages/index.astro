@@ -77,19 +77,19 @@ const officialShortcuts = shortcutDefinitions.flatMap((definition) => {
 >
   <Navbar />
   <main id="main-content" tabindex="-1">
-    <section class="brand-surface goose-pattern overflow-hidden bg-sky px-4 py-8 text-brown dark:bg-sky dark:text-brown sm:py-10 lg:py-12">
-      <div class="mx-auto grid max-w-7xl items-center gap-6 sm:px-2 lg:grid-cols-[1.3fr_0.7fr] lg:gap-8 lg:px-4">
+    <section class="brand-surface goose-pattern overflow-hidden bg-sky px-4 py-6 text-brown dark:bg-sky dark:text-brown sm:py-8 lg:py-8">
+      <div class="mx-auto grid max-w-7xl items-center gap-4 sm:px-2 lg:grid-cols-[1.3fr_0.7fr] lg:gap-8 lg:px-4">
         <div class="max-w-3xl">
           <p class="mb-2 text-sm font-bold text-brown/80">
             Waterloo Software Engineering · Class of 2031
           </p>
-          <h1 class="max-w-3xl text-4xl font-bold leading-[1.02] sm:text-5xl lg:text-6xl">
+          <h1 class="max-w-3xl text-4xl font-bold leading-[1.02] sm:text-5xl">
             Everything SE31 needs, in one place.
           </h1>
-          <p class="mt-3 max-w-2xl text-lg font-medium leading-7">
+          <p class="mt-3 max-w-2xl text-lg font-medium leading-6">
             Courses, dates, timetable and co-op, kept up to date by the cohort.
           </p>
-          <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+          <div class="mt-4 flex flex-col gap-3 sm:flex-row">
             <a href="#now" class="brand-button-primary">See what’s next <span aria-hidden="true">↓</span></a>
             <a href={`${base}courses`} class="brand-button-secondary">Explore {featuredTerm.name} courses</a>
           </div>
@@ -107,7 +107,7 @@ const officialShortcuts = shortcutDefinitions.flatMap((definition) => {
       </div>
     </section>
 
-    <section id="now" class="scroll-mt-24 px-4 py-8 sm:py-10 lg:py-12" aria-labelledby="now-heading">
+    <section id="now" class="scroll-mt-24 px-4 py-6 sm:py-8 lg:py-8" aria-labelledby="now-heading">
       <div class="mx-auto max-w-7xl sm:px-2 lg:px-4">
         <SectionHeading
           id="now-heading"
@@ -116,7 +116,7 @@ const officialShortcuts = shortcutDefinitions.flatMap((definition) => {
           title="What’s coming up."
         />
 
-        <div class="cozy-panel mt-5 overflow-hidden divide-y divide-teal-deep/10 lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0 dark:divide-sky/15">
+        <div class="cozy-panel mt-4 overflow-hidden divide-y divide-teal-deep/10 lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0 dark:divide-sky/15">
           <div data-now-slot>
             {milestoneCandidates.map((milestone, index) => (
               <div {...candidateAttrs(milestone, index)}>
@@ -192,7 +192,7 @@ const officialShortcuts = shortcutDefinitions.flatMap((definition) => {
       </div>
     </section>
 
-    <section class="bg-soft-teal px-4 py-8 dark:bg-night-panel sm:py-10 lg:py-12" aria-labelledby="courses-heading">
+    <section class="bg-soft-teal px-4 py-6 dark:bg-night-panel sm:py-8 lg:py-8" aria-labelledby="courses-heading">
       <div class="mx-auto max-w-7xl sm:px-2 lg:px-4">
         <SectionHeading
           id="courses-heading"
@@ -202,13 +202,13 @@ const officialShortcuts = shortcutDefinitions.flatMap((definition) => {
           description="Topics, grading and workload, from last year's outlines."
         />
 
-        <div class="cozy-panel mt-5 overflow-hidden">
+        <div class="cozy-panel mt-4 overflow-hidden">
           <div class="grid md:grid-cols-2">
             {featuredCourses.map((course, index) => (
               <a
                 href={`${base}courses/${course.slug}`}
                 class:list={[
-                  "group flex min-h-24 items-center gap-5 border-b border-teal-deep/10 p-5 transition-colors hover:bg-sky/12 focus-visible:z-10 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-brown dark:border-sky/15 dark:hover:bg-sky/8 dark:focus-visible:outline-hardhat sm:p-6",
+                  "group flex min-h-24 items-center gap-4 border-b border-teal-deep/10 p-5 transition-colors hover:bg-sky/12 focus-visible:z-10 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-brown dark:border-sky/15 dark:hover:bg-sky/8 dark:focus-visible:outline-hardhat sm:p-5",
                   index % 2 === 0 ? "md:border-r md:border-teal-deep/10 dark:md:border-sky/15" : "md:border-r-0",
                   index >= featuredCourses.length - 2 ? "md:border-b-0" : "md:border-b",
                 ]}
@@ -224,14 +224,14 @@ const officialShortcuts = shortcutDefinitions.flatMap((definition) => {
           </div>
         </div>
 
-        <div class="mt-5">
+        <div class="mt-4">
           <a href={`${base}courses`} class="brand-button-highlight">All course guides, 1A and 1B</a>
         </div>
       </div>
     </section>
 
     {officialShortcuts.length > 0 && (
-      <section class="px-4 py-8 sm:py-10 lg:py-12" aria-labelledby="resources-heading">
+      <section class="px-4 py-6 sm:py-8 lg:py-8" aria-labelledby="resources-heading">
         <div class="mx-auto max-w-7xl sm:px-2 lg:px-4">
           <SectionHeading
             id="resources-heading"
@@ -241,7 +241,7 @@ const officialShortcuts = shortcutDefinitions.flatMap((definition) => {
             description="Official pages we use most."
           />
 
-          <div class="cozy-panel mt-5 overflow-hidden">
+          <div class="cozy-panel mt-4 overflow-hidden">
             <div class="grid sm:grid-cols-2">
               {officialShortcuts.map((resource, index) => (
                 <a
@@ -249,7 +249,7 @@ const officialShortcuts = shortcutDefinitions.flatMap((definition) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   class:list={[
-                    "group flex items-center justify-between gap-5 border-b border-teal-deep/10 p-5 transition-colors hover:bg-sky/12 focus-visible:z-10 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-brown dark:border-sky/15 dark:hover:bg-sky/8 dark:focus-visible:outline-hardhat sm:p-6",
+                    "group flex items-center justify-between gap-4 border-b border-teal-deep/10 p-5 transition-colors hover:bg-sky/12 focus-visible:z-10 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-brown dark:border-sky/15 dark:hover:bg-sky/8 dark:focus-visible:outline-hardhat sm:p-5",
                     index % 2 === 0 ? "sm:border-r sm:border-teal-deep/10 dark:sm:border-sky/15" : "sm:border-r-0",
                     index >= officialShortcuts.length - 2 ? "sm:border-b-0" : "sm:border-b",
                   ]}
@@ -264,19 +264,19 @@ const officialShortcuts = shortcutDefinitions.flatMap((definition) => {
             </div>
           </div>
 
-          <div class="mt-5">
+          <div class="mt-4">
             <a href={`${base}resources`} class="brand-text-link font-bold text-teal-deep dark:text-sky">Browse all {RESOURCES.length} resources →</a>
           </div>
         </div>
       </section>
     )}
 
-    <section class="brand-surface bg-hardhat px-4 py-8 text-brown sm:py-10 lg:py-12">
+    <section class="brand-surface bg-hardhat px-4 py-6 text-brown sm:py-8 lg:py-8">
       <div class="mx-auto grid max-w-7xl gap-8 sm:px-2 lg:grid-cols-[1fr_auto] lg:items-center lg:px-4">
         <div class="max-w-3xl">
           <p class="mb-2 text-sm font-bold text-brown/80">Make it ours</p>
-          <h2 class="text-2xl font-semibold sm:text-3xl">Help keep our cohort home useful.</h2>
-          <p class="mt-4 max-w-2xl text-base leading-7 text-brown/80 sm:text-lg">
+          <h2 class="text-xl font-semibold sm:text-2xl">Help keep our cohort home useful.</h2>
+          <p class="mt-4 max-w-2xl text-base leading-6 text-brown/80 sm:text-lg">
             Spotted something wrong or missing? Small fixes help everyone.
           </p>
         </div>

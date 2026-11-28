@@ -92,7 +92,7 @@ function isRoomChoice(group: SectionGroupKey | undefined) {
       title={`Your ${TIMETABLE_META.term} timetable, section by section.`}
       description={TIMETABLE_META.audience}
     >
-      <div class="quiet-note mt-5 max-w-4xl text-sm leading-6">
+      <div class="quiet-note mt-4 max-w-4xl text-sm leading-6">
         <p>{TIMETABLE_META.notice} Checked {formatTorontoDate(TIMETABLE_META.lastChecked)}.</p>
         <p class="mt-2 text-xs font-bold">
           <a href={TIMETABLE_META.sourceUrl} target="_blank" rel="noopener noreferrer" class="brand-text-link">{TIMETABLE_META.sourceLabel}</a>
@@ -102,9 +102,9 @@ function isRoomChoice(group: SectionGroupKey | undefined) {
       </div>
     </PageIntro>
 
-    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <section class="cozy-panel mb-8 p-4 sm:p-5" aria-labelledby="schedule-controls-heading" data-schedule-ui hidden>
-        <div class="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
+    <div class="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+      <section class="cozy-panel mb-6 p-4 sm:p-5" aria-labelledby="schedule-controls-heading" data-schedule-ui hidden>
+        <div class="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
           <div>
             <h2 id="schedule-controls-heading" class="text-xl font-bold">Shape the timetable</h2>
             <p class="mt-1 max-w-2xl text-sm leading-6 text-muted dark:text-paper/70">
@@ -143,8 +143,8 @@ function isRoomChoice(group: SectionGroupKey | undefined) {
           </div>
         </div>
 
-        <div class="mt-5 border-t border-teal-deep/10 pt-5 dark:border-sky/15" data-personal-controls hidden>
-          <div class="grid gap-5 md:grid-cols-2">
+        <div class="mt-4 border-t border-teal-deep/10 pt-5 dark:border-sky/15" data-personal-controls hidden>
+          <div class="grid gap-4 md:grid-cols-2">
             {timeGroups.map((group) => (
               <label class="block">
                 <span class="text-sm font-bold">{groupTitle(group)}</span>
@@ -166,7 +166,7 @@ function isRoomChoice(group: SectionGroupKey | undefined) {
             ))}
           </div>
 
-          <details class="mt-5 border-t border-teal-deep/10 pt-4 dark:border-sky/15">
+          <details class="mt-4 border-t border-teal-deep/10 pt-4 dark:border-sky/15">
             <summary class="min-h-11 cursor-pointer py-2 text-sm font-bold">Tutorial rooms (optional)</summary>
             <p class="mb-4 max-w-2xl text-xs leading-5 text-muted dark:text-paper/70">
               {TIMETABLE_META.roomNote}
@@ -193,7 +193,7 @@ function isRoomChoice(group: SectionGroupKey | undefined) {
             </div>
           </details>
 
-          <div class="mt-5 flex flex-col gap-3 border-t border-teal-deep/10 pt-4 sm:flex-row sm:items-center dark:border-sky/15">
+          <div class="mt-4 flex flex-col gap-3 border-t border-teal-deep/10 pt-4 sm:flex-row sm:items-center dark:border-sky/15">
             <button type="button" class="brand-button-highlight" data-copy-link>Copy timetable link</button>
             <button type="button" class="brand-button-primary" data-use-shared hidden>Use these sections</button>
             <button type="button" class="brand-button-secondary" data-reset-sections>Reset sections</button>
@@ -202,15 +202,15 @@ function isRoomChoice(group: SectionGroupKey | undefined) {
         </div>
       </section>
 
-      <div class="quiet-note mb-6 text-sm leading-6" data-cohort-note>
+      <div class="quiet-note mb-4 text-sm leading-6" data-cohort-note>
         {TIMETABLE_META.cohortNote}
       </div>
 
       <section data-view-panel="typical" aria-labelledby="typical-week-heading">
-        <div class="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div class="mb-3 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p class="text-sm font-bold text-teal-deep dark:text-sky">Recurring classes</p>
-            <h2 id="typical-week-heading" class="text-2xl font-bold">Typical week</h2>
+            <h2 id="typical-week-heading" class="text-xl font-bold">Typical week</h2>
           </div>
           <p class="text-xs font-semibold text-muted dark:text-paper/70">Tests and one-offs are under “Dated meetings”.</p>
         </div>
@@ -310,21 +310,21 @@ function isRoomChoice(group: SectionGroupKey | undefined) {
           </div>
         </div>
 
-        <div class="cozy-panel mt-6 p-4 text-sm leading-6">
+        <div class="cozy-panel mt-4 p-4 text-sm leading-6">
           <strong>Communication course:</strong> {TIMETABLE_META.electiveNote}
         </div>
       </section>
 
       <section data-view-panel="dated" aria-labelledby="dated-meetings-heading" class="mt-12">
-        <div class="mb-5">
+        <div class="mb-3">
           <p class="text-sm font-bold text-teal-deep dark:text-sky">Tests and exceptions</p>
-          <h2 id="dated-meetings-heading" class="text-2xl font-bold">Dated meetings</h2>
+          <h2 id="dated-meetings-heading" class="text-xl font-bold">Dated meetings</h2>
           <p class="mt-2 max-w-3xl text-sm leading-6 text-muted dark:text-paper/70">
             {TIMETABLE_META.datedNote}
           </p>
         </div>
 
-        <div class="space-y-8">
+        <div class="space-y-6">
           {Object.entries(specialMeetingsByMonth).map(([month, meetings]) => (
             <section aria-labelledby={`dated-${month}`} data-dated-month>
               <h3 id={`dated-${month}`} class="mb-3 text-xl font-bold">{formatMonth(month)}</h3>

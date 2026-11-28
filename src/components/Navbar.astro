@@ -91,14 +91,14 @@ const isActiveGroup = (links: NavLink[]) => links.some((link) => isActiveLink(li
       id="nav-content"
       class="hidden w-full pt-4 lg:flex lg:w-auto lg:flex-grow lg:items-center lg:pt-0"
     >
-      <div class="flex flex-col gap-1 border-t border-teal-deep/15 pt-3 lg:ml-8 lg:flex-grow lg:flex-row lg:items-center lg:gap-1 lg:border-0 lg:pt-0 dark:border-sky/15">
+      <div class="grid gap-1 border-t border-teal-deep/15 pt-3 sm:grid-cols-3 sm:gap-4 lg:flex lg:flex-grow lg:items-center lg:justify-center lg:gap-10 lg:border-0 lg:pt-0 xl:gap-16 dark:border-sky/15">
         {navGroups.map((group) => (
           <div class="nav-group relative" data-nav-group>
             <p class="px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-teal-deep lg:hidden dark:text-sky">{group.name}</p>
             <button
               type="button"
               class:list={[
-                "hidden min-h-11 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold text-ink transition-colors focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brown lg:inline-flex dark:text-paper dark:focus-visible:outline-hardhat",
+                "hidden min-h-11 items-center gap-1.5 rounded-xl px-4 py-2 text-[0.95rem] font-semibold text-ink transition-colors focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brown lg:inline-flex dark:text-paper dark:focus-visible:outline-hardhat",
                 isActiveGroup(group.links)
                   ? "bg-paper/90 shadow-[0_4px_14px_rgb(53_111_114_/_0.08)] dark:bg-sky/15"
                   : "hover:bg-sky/25 dark:hover:bg-sky/10",

@@ -19,18 +19,18 @@ const sourceHref = (url: string) => (/^https?:/.test(url) ? url : `${base}${url}
       </p>
     </PageIntro>
 
-    <div class="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div class="mx-auto max-w-4xl px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
       {TIP_TOPICS.map((topic) => {
         const tips = TIPS.filter((tip) => tip.topic === topic);
         return tips.length > 0 && (
-          <section class="mb-8 last:mb-0" aria-labelledby={`tips-${topic}`}>
-            <h2 id={`tips-${topic}`} class="mb-4 text-2xl font-semibold text-ink dark:text-paper">{topic}</h2>
+          <section class="mb-6 last:mb-0" aria-labelledby={`tips-${topic}`}>
+            <h2 id={`tips-${topic}`} class="mb-4 text-xl font-semibold text-ink dark:text-paper">{topic}</h2>
             <ul class="cozy-panel divide-y divide-teal-deep/10 overflow-hidden dark:divide-sky/15">
               {tips.map((tip) => (
                 <li class="flex gap-4 p-4 sm:p-5">
                   <span aria-hidden="true" class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-hardhat"></span>
                   <div>
-                    <p class="leading-7 text-ink dark:text-paper">{tip.text}</p>
+                    <p class="leading-6 text-ink dark:text-paper">{tip.text}</p>
                     {(tip.author || tip.source) && (
                       <p class="mt-1 text-xs font-semibold text-muted dark:text-paper/65">
                         {tip.author && <span>From {tip.author}</span>}
