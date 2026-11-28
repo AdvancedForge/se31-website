@@ -62,16 +62,16 @@ const buckets: Array<{
       </div>
     </PageIntro>
 
-    <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       {buckets.map((bucket) => (
         <section
-          class:list={[bucket.status !== "past" && "mb-14"]}
+          class:list={[bucket.status !== "past" && "mb-8"]}
           aria-labelledby={`${bucket.status}-heading`}
           data-bucket={bucket.status}
           data-hide-when-empty={bucket.hideWhenEmpty ? "" : undefined}
           hidden={bucket.hideWhenEmpty && bucket.deadlines.length === 0}
         >
-          <h2 id={`${bucket.status}-heading`} class="mb-6 text-3xl font-semibold text-ink dark:text-paper">{bucket.heading}</h2>
+          <h2 id={`${bucket.status}-heading`} class="mb-6 text-2xl font-semibold text-ink dark:text-paper">{bucket.heading}</h2>
           <div
             class="cozy-panel divide-y divide-teal-deep/10 overflow-hidden dark:divide-sky/15"
             data-bucket-list

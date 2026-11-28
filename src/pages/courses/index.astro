@@ -31,9 +31,9 @@ const terms = [
       const courses = getCoursesForTerm(term);
       const info = COURSE_TERM_INFO[term];
       return (
-        <section id={`term-${term.toLowerCase()}`} class="mx-auto max-w-7xl scroll-mt-24 px-4 py-10 sm:px-6 sm:py-14 lg:px-8" aria-labelledby={`term-${term}-heading`}>
+        <section id={`term-${term.toLowerCase()}`} class="mx-auto max-w-7xl scroll-mt-24 px-4 py-6 sm:px-6 sm:py-8 lg:px-8" aria-labelledby={`term-${term}-heading`}>
           <p class="text-sm font-bold text-teal-deep dark:text-sky">{info.season}</p>
-          <h2 id={`term-${term}-heading`} class="mt-1 text-3xl font-semibold text-ink dark:text-paper sm:text-4xl">{info.name} courses</h2>
+          <h2 id={`term-${term}-heading`} class="mt-1 text-2xl font-semibold text-ink dark:text-paper sm:text-3xl">{info.name} courses</h2>
           <p class="mt-2 text-sm text-muted dark:text-paper/70">{note}</p>
 
           <div class="cozy-panel mt-6 grid overflow-hidden md:grid-cols-2">
@@ -41,7 +41,7 @@ const terms = [
           </div>
 
           {term === "1B" && (
-            <div class="cozy-panel mt-6 p-6 sm:p-7">
+            <div class="cozy-panel mt-6 p-4 sm:p-5">
               <h3 class="text-2xl font-semibold text-ink dark:text-paper">Your 1B elective: the communication requirement</h3>
               <p class="mt-3 leading-7 text-muted dark:text-paper/75">
                 Take one of: {COMM_COURSES.join(", ")}. You need at least 60%, and it must be done before 3A.

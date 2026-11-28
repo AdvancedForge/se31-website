@@ -92,7 +92,7 @@ function isRoomChoice(group: SectionGroupKey | undefined) {
       title={`Your ${TIMETABLE_META.term} timetable, section by section.`}
       description={TIMETABLE_META.audience}
     >
-      <div class="quiet-note mt-7 max-w-4xl text-sm leading-6">
+      <div class="quiet-note mt-5 max-w-4xl text-sm leading-6">
         <p>{TIMETABLE_META.notice} Checked {formatTorontoDate(TIMETABLE_META.lastChecked)}.</p>
         <p class="mt-2 text-xs font-bold">
           <a href={TIMETABLE_META.sourceUrl} target="_blank" rel="noopener noreferrer" class="brand-text-link">{TIMETABLE_META.sourceLabel}</a>
@@ -102,7 +102,7 @@ function isRoomChoice(group: SectionGroupKey | undefined) {
       </div>
     </PageIntro>
 
-    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <section class="cozy-panel mb-8 p-4 sm:p-5" aria-labelledby="schedule-controls-heading" data-schedule-ui hidden>
         <div class="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
           <div>

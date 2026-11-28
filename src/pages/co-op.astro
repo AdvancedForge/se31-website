@@ -24,7 +24,7 @@ const coopDates = DEADLINES.filter((deadline) => deadline.category === "co-op").
       title="Your first co-op search."
       description={`You search during 1B; the work term runs ${COOP_META.workTermDates}.`}
     >
-      <div class="mt-7 flex flex-wrap gap-3">
+      <div class="mt-5 flex flex-wrap gap-3">
         {COOP_GUIDES.map((guide) => (
           <a href={guide.url} target="_blank" rel="noopener noreferrer" class="brand-button-primary">{guide.label} ↗</a>
         ))}
@@ -32,9 +32,9 @@ const coopDates = DEADLINES.filter((deadline) => deadline.category === "co-op").
       <p class="mt-3 text-sm font-semibold text-brown/80">Student-written guides by Sahil and Daniel. Official rules checked {formatTorontoDate(COOP_META.lastVerified)}.</p>
     </PageIntro>
 
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <section aria-labelledby="coop-dates-heading">
-        <h2 id="coop-dates-heading" class="text-3xl font-semibold text-ink dark:text-paper">Key dates</h2>
+        <h2 id="coop-dates-heading" class="text-2xl font-semibold text-ink dark:text-paper">Key dates</h2>
         <ol class="cozy-panel mt-5 divide-y divide-teal-deep/10 overflow-hidden dark:divide-sky/15">
           {coopDates.map((deadline) => (
             <li class="grid gap-1 p-4 sm:grid-cols-[17rem_1fr] sm:gap-5 sm:p-5">
@@ -50,8 +50,8 @@ const coopDates = DEADLINES.filter((deadline) => deadline.category === "co-op").
         </p>
       </section>
 
-      <section class="mt-14" aria-labelledby="coop-steps-heading">
-        <h2 id="coop-steps-heading" class="text-3xl font-semibold text-ink dark:text-paper">How it works</h2>
+      <section class="mt-8" aria-labelledby="coop-steps-heading">
+        <h2 id="coop-steps-heading" class="text-2xl font-semibold text-ink dark:text-paper">How it works</h2>
         <ol class="mt-6 space-y-5">
           {COOP_STEPS.map((step, index) => (
             <li class="cozy-panel p-5 sm:p-6">
@@ -72,8 +72,8 @@ const coopDates = DEADLINES.filter((deadline) => deadline.category === "co-op").
         </ol>
       </section>
 
-      <section class="mt-14" aria-labelledby="coop-facts-heading">
-        <h2 id="coop-facts-heading" class="text-3xl font-semibold text-ink dark:text-paper">Good to know</h2>
+      <section class="mt-8" aria-labelledby="coop-facts-heading">
+        <h2 id="coop-facts-heading" class="text-2xl font-semibold text-ink dark:text-paper">Good to know</h2>
         <div class="mt-6 grid gap-4 md:grid-cols-3">
           {COOP_FACTS.map((fact) => (
             <div class="cozy-panel flex flex-col p-5">
@@ -86,8 +86,8 @@ const coopDates = DEADLINES.filter((deadline) => deadline.category === "co-op").
         </div>
       </section>
 
-      <section class="mt-14" aria-labelledby="coop-help-heading">
-        <h2 id="coop-help-heading" class="text-3xl font-semibold text-ink dark:text-paper">Who to ask</h2>
+      <section class="mt-8" aria-labelledby="coop-help-heading">
+        <h2 id="coop-help-heading" class="text-2xl font-semibold text-ink dark:text-paper">Who to ask</h2>
         <div class="cozy-panel mt-6 grid overflow-hidden sm:grid-cols-2">
           {COOP_HELP.map((item) => (
             <a href={item.url} target="_blank" rel="noopener noreferrer" class="block border-b border-teal-deep/10 p-5 transition-colors hover:bg-sky/12 dark:border-sky/15 dark:hover:bg-sky/8 sm:p-6 sm:odd:border-r">

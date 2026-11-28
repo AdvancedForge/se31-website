@@ -41,7 +41,7 @@ const sectionLinks = [
 <Layout title={`${course.code}: ${course.title} — SE31 Nest`} description={course.summary}>
   <Navbar />
   <main id="main-content" tabindex="-1">
-    <header class="brand-surface goose-pattern bg-sky px-4 py-10 text-brown dark:bg-sky dark:text-brown sm:py-14">
+    <header class="brand-surface goose-pattern bg-sky px-4 py-6 text-brown dark:bg-sky dark:text-brown sm:py-8">
       <div class="mx-auto max-w-6xl">
         <nav aria-label="Breadcrumb" class="mb-6 text-sm font-semibold text-brown/80">
           <a href={`${base}courses`} class="brand-text-link hover:text-brown">Courses</a>
@@ -60,7 +60,7 @@ const sectionLinks = [
               <span aria-hidden="true">·</span>
               <span>Based on the {course.basis}</span>
             </div>
-            <h1 class="mb-4 text-4xl font-bold leading-[1.04] text-brown sm:text-5xl">
+            <h1 class="mb-4 text-3xl font-bold leading-[1.04] text-brown sm:text-4xl">
               {course.title}
             </h1>
             <p class="text-lg leading-8 text-brown/85 sm:text-xl">
@@ -80,8 +80,8 @@ const sectionLinks = [
       </div>
     </header>
 
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-      <div class="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-10 lg:gap-14">
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-6 lg:gap-8">
         <aside>
           <nav aria-label="On this page" class="lg:sticky lg:top-24">
             <p class="mb-3 text-sm font-bold text-teal-deep dark:text-sky">On this page</p>
@@ -97,12 +97,12 @@ const sectionLinks = [
           </nav>
         </aside>
 
-        <article class="min-w-0 space-y-14">
+        <article class="min-w-0 space-y-8">
           <section id="overview" class="scroll-mt-28">
-            <h2 class="mb-4 text-3xl font-semibold text-ink dark:text-paper">Overview</h2>
-            <p class="mb-7 text-lg leading-8 text-muted dark:text-paper/75">{course.overview}</p>
+            <h2 class="mb-4 text-2xl font-semibold text-ink dark:text-paper">Overview</h2>
+            <p class="mb-5 text-lg leading-8 text-muted dark:text-paper/75">{course.overview}</p>
             {course.gapsNote && (
-              <div class="quiet-note mb-7 text-sm leading-6">
+              <div class="quiet-note mb-5 text-sm leading-6">
                 <p><strong class="font-bold">Still filling in:</strong> {course.gapsNote}</p>
                 <a href={`${base}contribute`} class="brand-text-link mt-1 inline-block font-bold">How to contribute →</a>
               </div>
@@ -126,7 +126,7 @@ const sectionLinks = [
           </section>
 
           {course.topics.length > 0 && <section id="topics" class="scroll-mt-28">
-            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Core topics</h2>
+            <h2 class="mb-5 text-2xl font-semibold text-ink dark:text-paper">Core topics</h2>
             <ul class="grid grid-cols-1 border-y border-teal-deep/10 divide-y divide-teal-deep/10 dark:border-sky/15 dark:divide-sky/15 md:grid-cols-2 md:divide-y-0">
               {course.topics.map((topic) => (
                 <li class="flex gap-3 px-1 py-4 text-muted dark:text-paper/75 md:pr-6">
@@ -138,7 +138,7 @@ const sectionLinks = [
           </section>}
 
           {course.outcomes.length > 0 && <section id="outcomes" class="scroll-mt-28">
-            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Learning goals</h2>
+            <h2 class="mb-5 text-2xl font-semibold text-ink dark:text-paper">Learning goals</h2>
             <ol class="divide-y divide-teal-deep/10 dark:divide-sky/15">
               {course.outcomes.map((outcome, index) => (
                 <li class="flex gap-4 py-4 text-ink dark:text-paper">
@@ -150,7 +150,7 @@ const sectionLinks = [
           </section>}
 
           {hasGrading && <section id="grading" class="scroll-mt-28">
-            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Grading</h2>
+            <h2 class="mb-5 text-2xl font-semibold text-ink dark:text-paper">Grading</h2>
             <div class="space-y-6">
               {course.gradingSchemes.map((scheme) => (
                 <div class="cozy-panel overflow-hidden">
@@ -193,7 +193,7 @@ const sectionLinks = [
           </section>}
 
           {course.workload.length > 0 && <section id="workload" class="scroll-mt-28">
-            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Workload</h2>
+            <h2 class="mb-5 text-2xl font-semibold text-ink dark:text-paper">Workload</h2>
             <ul class="space-y-3">
               {course.workload.map((item) => (
                 <li class="flex gap-3 leading-relaxed text-muted dark:text-paper/75">
@@ -205,7 +205,7 @@ const sectionLinks = [
           </section>}
 
           {course.materials.length > 0 && <section id="materials" class="scroll-mt-28">
-            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Materials</h2>
+            <h2 class="mb-5 text-2xl font-semibold text-ink dark:text-paper">Materials</h2>
             <ul class="divide-y divide-teal-deep/10 border-y border-teal-deep/10 dark:divide-sky/15 dark:border-sky/15">
               {course.materials.map((item) => (
                 <li class="flex gap-3 py-4 leading-relaxed text-muted dark:text-paper/75"><span aria-hidden="true" class="text-teal-deep dark:text-sky">•</span><span>{item}</span></li>
@@ -214,7 +214,7 @@ const sectionLinks = [
           </section>}
 
           {course.policies.length > 0 && <section id="policies" class="scroll-mt-28">
-            <h2 class="mb-5 text-3xl font-semibold text-ink dark:text-paper">Policies</h2>
+            <h2 class="mb-5 text-2xl font-semibold text-ink dark:text-paper">Policies</h2>
             <div class="quiet-note p-5">
               <ul class="space-y-3">
                 {course.policies.map((policy) => (
@@ -227,7 +227,7 @@ const sectionLinks = [
             </div>
           </section>}
 
-          <section class="rounded-3xl bg-teal-deep p-6 text-paper sm:p-8">
+          <section class="rounded-3xl bg-teal-deep p-4 text-paper sm:p-6">
             <h2 class="mb-3 text-2xl font-semibold">Sources</h2>
             <p class="mb-5 text-paper/85">Your current outline on LEARN is the final word. Outlines need a Waterloo login.</p>
             <a href={course.primarySource.url} target="_blank" rel="noopener noreferrer" class="brand-button-primary">
