@@ -7,6 +7,13 @@ import EmptyState from "../components/EmptyState.astro";
 import PageIntro from "../components/PageIntro.astro";
 import { DEADLINES } from "../data/deadlines";
 import { getDeadlineStartTime, getDeadlineStatus, type DeadlineStatus } from "../utils/date";
+import { SITE_CONFIG } from "../data/siteConfig";
+
+// Calendar subscription: the feed is built into dist/deadlines.ics.
+const base = import.meta.env.BASE_URL;
+const feedUrl = new URL("deadlines.ics", SITE_CONFIG.siteUrl).toString();
+const webcalUrl = feedUrl.replace(/^https:/, "webcal:");
+const googleUrl = `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcalUrl)}`;
 
 const now = new Date();
 
@@ -45,6 +52,19 @@ const buckets: Array<{
       <div class="quiet-note mt-7 max-w-4xl text-sm leading-6">
         <p class="font-bold">Use the official source for final confirmation.</p>
         <p>Every entry shows when its source was last checked. Statuses update automatically as dates pass.</p>
+      </div>
+
+      <div class="cozy-panel mt-5 max-w-4xl p-5">
+        <h2 class="text-lg font-bold text-ink dark:text-paper">Get these dates in your calendar</h2>
+        <p class="mt-1 text-sm leading-6 text-muted dark:text-paper/75">
+          Subscribe once and new or corrected dates show up on their own (calendar apps refresh every few hours to a day).
+        </p>
+        <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a href={googleUrl} target="_blank" rel="noopener noreferrer" class="brand-button-primary">Add to Google Calendar ↗</a>
+          <a href={webcalUrl} class="brand-button-secondary">Apple Calendar / Outlook</a>
+          <a href={`${base}deadlines.ics`} class="brand-text-link text-sm font-bold text-teal-deep dark:text-sky">Download .ics</a>
+        </div>
+        <p class="mt-3 break-all text-xs text-muted dark:text-paper/65">Feed URL: {feedUrl}</p>
       </div>
     </PageIntro>
 

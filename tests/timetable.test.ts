@@ -1,106 +1,106 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import {
-  SECTION_GROUPS,
-  SPECIAL_MEETINGS,
-  TIMETABLE,
-  TIMETABLE_META,
-  UNSCHEDULED_COURSES,
-} from "../src/data/timetable.ts";
+import { SECTION_GROUPS, SPECIAL_MEETINGS, TIMETABLE, TIMETABLE_META } from "../src/data/timetable.ts";
 
-function resolveMath135(section: "011" | "012") {
-  return TIMETABLE.filter(
-    (event) =>
-      event.sectionGroup !== "math135Lec" || event.sectionValue === section,
-  );
-}
+const STREAMS = ["204", "205", "206"] as const;
+const CS138_TUTS = ["101", "102"] as const;
 
 function minutes(time: string) {
   const [hour, minute] = time.split(":").map(Number);
   return hour * 60 + minute;
 }
 
-test("official timetable metadata points students back to Waterloo and Quest", () => {
-  assert.equal(TIMETABLE_META.term, "Fall 2026");
-  assert.equal(TIMETABLE_META.status, "Official schedule data");
-  assert.equal(TIMETABLE_META.lastChecked, "2026-08-10");
+/** The weekly grid a student sees after choosing every time-changing section. */
+function resolveWeek(stream: string, cs138Tut: string) {
+  const chosen: Record<string, string> = { labStream: stream, cs138Tut };
+  return TIMETABLE.filter((event) => {
+    if (event.placeholderFor) return false;
+    if (!event.sectionGroup || !event.sectionValue) return true;
+    return chosen[event.sectionGroup] === event.sectionValue;
+  });
+}
+
+const weekdayOf = (date: string) =>
+  new Date(`${date}T12:00:00Z`).toLocaleDateString("en-CA", { weekday: "long", timeZone: "UTC" });
+
+test("timetable metadata describes Winter 2027 and points back to Waterloo and Quest", () => {
+  assert.equal(TIMETABLE_META.term, "Winter 2027");
   assert.doesNotThrow(() => new URL(TIMETABLE_META.sourceUrl));
   assert.doesNotThrow(() => new URL(TIMETABLE_META.personalSourceUrl));
 });
 
-test("only the two SE31 MATH 135 lectures change the weekly grid", () => {
-  const group = SECTION_GROUPS.find((candidate) => candidate.key === "math135Lec");
-  assert.ok(group);
-  assert.equal(group.impact, "time");
-  assert.deepEqual(group.options.map((option) => option.value), ["011", "012"]);
-  assert.equal(TIMETABLE.some((event) => event.course === "MATH 135" && event.type === "LEC" && event.section === "010"), false);
-
-  for (const section of ["011", "012"] as const) {
-    const resolved = resolveMath135(section);
-    assert.equal(resolved.length, 23);
-    assert.equal(resolved.filter((event) => event.course === "MATH 135" && event.type === "LEC").length, 3);
-  }
-});
-
-test("valid personalized weeks have no overlapping recurring meetings", () => {
-  for (const section of ["011", "012"] as const) {
-    const byDay = Map.groupBy(resolveMath135(section), (event) => event.day);
-    for (const events of byDay.values()) {
-      const sorted = events.toSorted((a, b) => minutes(a.start) - minutes(b.start));
-      for (let index = 1; index < sorted.length; index += 1) {
-        assert.ok(
-          minutes(sorted[index - 1].end) <= minutes(sorted[index].start),
-          `${section} overlaps ${sorted[index - 1].id} and ${sorted[index].id}`,
-        );
+test("every lab stream and CS 138 tutorial combination has a clash-free week", () => {
+  for (const stream of STREAMS) {
+    for (const tut of CS138_TUTS) {
+      const byDay = Map.groupBy(resolveWeek(stream, tut), (event) => event.day);
+      for (const events of byDay.values()) {
+        const sorted = events.toSorted((a, b) => minutes(a.start) - minutes(b.start));
+        for (let index = 1; index < sorted.length; index += 1) {
+          assert.ok(
+            minutes(sorted[index - 1].end) <= minutes(sorted[index].start),
+            `stream ${stream} / TUT ${tut} overlaps ${sorted[index - 1].id} and ${sorted[index].id}`,
+          );
+        }
       }
     }
   }
 });
 
-test("tutorial section choices preserve time and provide confirmed rooms", () => {
-  const expectedRooms = {
-    che102Tut: ["MC 4058", "DWE 3519", "STC 0040", "RCH 206"],
-    math115Tut: ["MC 4040", "RCH 110"],
-    math117Tut: ["DWE 1515", "DWE 3522A", "DWE 3522"],
-    math135Tut: ["STC 1012"],
-  };
+test("each lab stream fills exactly one block on each of Tue, Wed and Thu afternoons", () => {
+  for (const stream of STREAMS) {
+    const streamEvents = TIMETABLE.filter((event) => event.sectionGroup === "labStream" && event.sectionValue === stream);
+    assert.deepEqual(streamEvents.map((event) => event.day).toSorted(), ["Thursday", "Tuesday", "Wednesday"]);
+    assert.deepEqual(
+      streamEvents.map((event) => `${event.course} ${event.type}`).toSorted(),
+      ["ECE 124 LAB", "ECE 140 LAB", "ECE 140 TUT"],
+    );
+  }
+  const placeholders = TIMETABLE.filter((event) => event.placeholderFor === "labStream");
+  assert.deepEqual(placeholders.map((event) => event.day), ["Tuesday", "Wednesday", "Thursday"]);
+});
 
-  for (const [key, rooms] of Object.entries(expectedRooms)) {
-    const group = SECTION_GROUPS.find((candidate) => candidate.key === key);
-    assert.ok(group);
-    assert.equal(group.impact, "room");
-    assert.deepEqual(group.options.map((option) => option.room), rooms);
+test("lab dates fall on the stream's lab weekday, five per course", () => {
+  for (const stream of STREAMS) {
+    for (const course of ["ECE 124", "ECE 140"]) {
+      const weekly = TIMETABLE.find(
+        (event) => event.course === course && event.type === "LAB" && event.sectionValue === stream,
+      );
+      assert.ok(weekly);
+      const dated = SPECIAL_MEETINGS.filter(
+        (meeting) => meeting.course === course && meeting.type === "LAB" && meeting.sectionValue === stream,
+      );
+      assert.equal(dated.length, 5, `${course} stream ${stream}`);
+      for (const meeting of dated) assert.equal(weekdayOf(meeting.date), weekly.day, meeting.id);
+    }
+  }
+});
+
+test("time-changing groups are the lab stream and CS 138 tutorial; room groups keep one time", () => {
+  assert.deepEqual(
+    SECTION_GROUPS.filter((group) => group.impact === "time").map((group) => group.key),
+    ["labStream", "cs138Tut"],
+  );
+  for (const group of SECTION_GROUPS.filter((candidate) => candidate.impact === "room")) {
+    assert.equal(new Set(group.options.map((option) => option.meeting)).size, 1, group.key);
     assert.equal(new Set(group.options.map((option) => option.value)).size, group.options.length);
   }
 });
 
-test("dated meetings are unique, chronological, and never mixed into the weekly grid", () => {
-  assert.equal(SPECIAL_MEETINGS.length, 21);
+test("dated meetings are unique, chronological, and tests stay out of the weekly grid", () => {
   assert.equal(new Set(SPECIAL_MEETINGS.map((meeting) => meeting.id)).size, SPECIAL_MEETINGS.length);
   assert.deepEqual(
     SPECIAL_MEETINGS.map((meeting) => meeting.date),
     SPECIAL_MEETINGS.map((meeting) => meeting.date).toSorted(),
   );
   assert.equal(TIMETABLE.some((event) => event.type === "TST"), false);
-  assert.equal(SPECIAL_MEETINGS.filter((meeting) => meeting.type === "TST").length, 4);
+  const midtermWeek = SPECIAL_MEETINGS.filter((meeting) => /midterm/i.test(meeting.note)).map((meeting) => meeting.date);
+  assert.deepEqual(midtermWeek, ["2027-02-22", "2027-02-23", "2027-02-25", "2027-02-26"]);
 });
 
 test("the exported agenda is chronological within each day", () => {
-  const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
-  for (const day of days) {
+  for (const day of ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]) {
     const starts = TIMETABLE.filter((event) => event.day === day).map((event) => minutes(event.start));
     assert.deepEqual(starts, starts.toSorted((a, b) => a - b));
   }
-});
-
-test("known schedule corrections and unscheduled MTHEL 99 are represented", () => {
-  assert.ok(TIMETABLE.some((event) => event.course === "CHE 102" && event.day === "Friday" && event.start === "14:30"));
-  assert.ok(TIMETABLE.some((event) => event.course === "SE 101" && event.type === "SEM" && event.day === "Friday" && event.start === "10:30"));
-  assert.ok(TIMETABLE.some((event) => event.course === "SE 101" && event.type === "LEC" && event.day === "Friday" && event.start === "15:30"));
-  assert.ok(TIMETABLE.some((event) => event.course === "MATH 135" && event.type === "TUT" && event.start === "16:00"));
-  assert.ok(TIMETABLE.some((event) => event.course === "GENE 119"));
-  assert.equal(UNSCHEDULED_COURSES[0].course, "MTHEL 99");
-  assert.equal(UNSCHEDULED_COURSES[0].section, "002");
-  assert.equal(UNSCHEDULED_COURSES[0].location, "Online");
 });
