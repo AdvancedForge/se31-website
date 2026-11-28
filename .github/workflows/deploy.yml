@@ -16,11 +16,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Publishes through GitHub Pages' Actions source: the built site is uploaded as
+  # an artifact, so deploys create no commits and no gh-pages branch.
+  # Requires Settings -> Pages -> Source: "GitHub Actions".
   deploy:
     name: Deploy to GitHub Pages
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
@@ -46,13 +54,11 @@ jobs:
         env:
           BASE_URL: "/se31-website/"
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@373f7f263a76c20808c831209c920827a82a2847 # v3
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          force_orphan: true
-          # Commit as the Actions bot so deploys don't show up on a maintainer's
-          # contribution graph.
-          user_name: "github-actions[bot]"
-          user_email: "41898282+github-actions[bot]@users.noreply.github.com"
+          path: ./dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
