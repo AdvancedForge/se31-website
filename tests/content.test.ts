@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { COOP_FACTS, COOP_HELP, COOP_STEPS } from "../src/data/coop.ts";
+import { CONTACT_GROUPS, URGENT_HELP } from "../src/data/contacts.ts";
 import { DEADLINES } from "../src/data/deadlines.ts";
 import { QUICK_LAUNCH, RESOURCES } from "../src/data/resources.ts";
 import { SITE_CONFIG } from "../src/data/siteConfig.ts";
@@ -45,4 +47,21 @@ test("site ownership points to the canonical AdvancedForge locations", () => {
 test("site identity uses the SE31 Nest brand", () => {
   assert.equal(SITE_CONFIG.siteTitle, "SE31 Nest");
   assert.equal(SITE_CONFIG.tagline, "Our cohort, all in one place.");
+});
+
+test("co-op and contact pages cite valid HTTPS sources", () => {
+  const urls = [
+    ...COOP_STEPS.map((step) => step.source.url),
+    ...COOP_FACTS.map((fact) => fact.source.url),
+    ...COOP_HELP.map((item) => item.url),
+    ...URGENT_HELP.map((entry) => entry.url),
+    ...CONTACT_GROUPS.flatMap((group) => group.entries.map((entry) => entry.url)),
+  ];
+  for (const url of urls) assert.equal(new URL(url).protocol, "https:", url);
+  const groupIds = CONTACT_GROUPS.map((group) => group.id);
+  assert.equal(new Set(groupIds).size, groupIds.length);
+});
+
+test("the co-op page has dated co-op deadlines to show", () => {
+  assert.ok(DEADLINES.filter((deadline) => deadline.category === "co-op").length >= 5);
 });
