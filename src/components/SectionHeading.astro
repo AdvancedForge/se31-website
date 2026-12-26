@@ -14,11 +14,11 @@ const { id, index, label, title, description } = Astro.props;
   <p class="mb-2 text-sm font-bold text-teal-deep dark:text-sky">
     <span class="sr-only">Section {index}: </span>{label}
   </p>
-  <h2 id={id} class="text-3xl font-semibold text-ink dark:text-paper sm:text-4xl">
+  <h2 id={id} class="text-xl font-semibold text-ink dark:text-paper sm:text-2xl">
     {title}
   </h2>
   {description && (
-    <p class="mt-4 max-w-2xl text-base leading-7 text-muted dark:text-paper/70 sm:text-lg">
+    <p class="mt-2 max-w-2xl text-base leading-6 text-muted dark:text-paper/70">
       {description}
     </p>
   )}

@@ -234,3 +234,36 @@
 .deadline-card:not([data-status="upcoming"]) .deadline-when-upcoming {
   display: none;
 }
+
+/*
+ * Navbar dropdowns. On small screens each group's links are always listed
+ * inside the hamburger menu; from lg up they become click-to-open dropdowns.
+ * Unlayered so it overrides the utility classes on .nav-menu.
+ */
+@media (min-width: 64rem) {
+  .nav-menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: calc(100% + 0.5rem);
+    min-width: 15rem;
+    padding: 0.5rem;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in oklab, var(--color-teal-deep) 15%, transparent);
+    background: var(--color-paper);
+    box-shadow: 0 14px 34px rgb(53 111 114 / 0.16);
+  }
+
+  .dark .nav-menu {
+    border-color: color-mix(in oklab, var(--color-sky) 20%, transparent);
+    background: var(--color-night-panel);
+  }
+
+  .nav-group[data-open] .nav-menu {
+    display: flex;
+  }
+
+  .nav-group[data-open] .nav-chevron {
+    transform: rotate(180deg);
+  }
+}

@@ -7,6 +7,13 @@ import EmptyState from "../components/EmptyState.astro";
 import PageIntro from "../components/PageIntro.astro";
 import { DEADLINES } from "../data/deadlines";
 import { getDeadlineStartTime, getDeadlineStatus, type DeadlineStatus } from "../utils/date";
+import { SITE_CONFIG } from "../data/siteConfig";
+
+// Calendar subscription: the feed is built into dist/deadlines.ics.
+const base = import.meta.env.BASE_URL;
+const feedUrl = new URL("deadlines.ics", SITE_CONFIG.siteUrl).toString();
+const webcalUrl = feedUrl.replace(/^https:/, "webcal:");
+const googleUrl = `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcalUrl)}`;
 
 const now = new Date();
 
@@ -38,26 +45,33 @@ const buckets: Array<{
   <Navbar />
   <main id="main-content" tabindex="-1">
     <PageIntro
-      eyebrow="Dates · Source checked"
-      title="Important deadlines."
-      description="A public record of the dates that shape our first year, from 1A through 1B and our first co-op search, with the official source attached to every entry."
+      eyebrow="Deadlines"
+      title="Important dates."
+      description="First-year and co-op dates, each linked to its official source."
     >
-      <div class="quiet-note mt-7 max-w-4xl text-sm leading-6">
-        <p class="font-bold">Use the official source for final confirmation.</p>
-        <p>Every entry shows when its source was last checked. Statuses update automatically as dates pass.</p>
+
+      <div class="cozy-panel mt-4 max-w-4xl p-5">
+        <h2 class="text-lg font-bold text-ink dark:text-paper">Add to your calendar</h2>
+        <p class="mt-1 text-sm leading-6 text-muted dark:text-paper/75">Subscribe once; updates sync automatically.</p>
+        <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a href={googleUrl} target="_blank" rel="noopener noreferrer" class="brand-button-primary">Add to Google Calendar ↗</a>
+          <a href={webcalUrl} class="brand-button-secondary">Apple Calendar / Outlook</a>
+          <a href={`${base}deadlines.ics`} class="brand-text-link text-sm font-bold text-teal-deep dark:text-sky">Download .ics</a>
+        </div>
+        <p class="mt-3 break-all text-xs text-muted dark:text-paper/65">Feed URL: {feedUrl}</p>
       </div>
     </PageIntro>
 
-    <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       {buckets.map((bucket) => (
         <section
-          class:list={[bucket.status !== "past" && "mb-14"]}
+          class:list={[bucket.status !== "past" && "mb-6"]}
           aria-labelledby={`${bucket.status}-heading`}
           data-bucket={bucket.status}
           data-hide-when-empty={bucket.hideWhenEmpty ? "" : undefined}
           hidden={bucket.hideWhenEmpty && bucket.deadlines.length === 0}
         >
-          <h2 id={`${bucket.status}-heading`} class="mb-6 text-3xl font-semibold text-ink dark:text-paper">{bucket.heading}</h2>
+          <h2 id={`${bucket.status}-heading`} class="mb-4 text-xl font-semibold text-ink dark:text-paper">{bucket.heading}</h2>
           <div
             class="cozy-panel divide-y divide-teal-deep/10 overflow-hidden dark:divide-sky/15"
             data-bucket-list

@@ -195,9 +195,9 @@ export const RESOURCES: Resource[] = [
   {
     title: "SE31 Discord Server",
     description:
-      "Community Discord server for SE31 students to connect with classmates before and during first year.",
+      "The SE31 cohort Discord.",
     category: "Community",
-    url: "https://discord.gg/7XCbCQ9N9f",
+    url: "https://discord.gg/8SRwZpA8tU",
     official: false,
   },
   {
@@ -271,6 +271,20 @@ export const RESOURCES: Resource[] = [
     category: "University",
     url: "https://waterlooworks.uwaterloo.ca/waterloo.htm?action=login",
     official: true,
+  },
+  {
+    title: "Co-op Résumé Guide (Sahil & Daniel)",
+    description: "Student-written guide to co-op résumés.",
+    category: "Co-op",
+    url: "https://docs.google.com/document/d/1Qh0Jp70ce2ParzsWV4TizEAvGyTrDO5WfkacxrHjTFs/edit?usp=sharing",
+    official: false,
+  },
+  {
+    title: "Co-op Process Guide (Sahil & Daniel)",
+    description: "Student-written walkthrough of the co-op process.",
+    category: "Co-op",
+    url: "https://docs.google.com/document/d/12qFdJfc2ve2jIFIFHqtIzx0qkN6I5H43kfLo0OQ1X_A/edit?tab=t.0",
+    official: false,
   },
   {
     title: "WatIAM",

@@ -27,7 +27,7 @@ const toneClasses = {
 };
 ---
 
-<article class="flex h-full flex-col p-6 sm:p-7">
+<article class="flex h-full flex-col p-4 sm:p-5">
   <p class="mb-3 flex items-center gap-2 text-sm font-bold text-teal-deep dark:text-sky">
     <span class={`h-2.5 w-2.5 rounded-full ${toneClasses[tone]}`} aria-hidden="true"></span>
     <span
@@ -42,7 +42,7 @@ const toneClasses = {
   <div class="mt-4 flex-grow text-sm leading-6 text-muted dark:text-paper/70">
     <slot />
   </div>
-  <div class="mt-5 pt-1">
+  <div class="mt-4 pt-1">
     <slot name="meta" />
     <a
       href={href}

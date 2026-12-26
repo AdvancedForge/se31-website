@@ -1,11 +1,6 @@
 export type Weekday = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday";
-export type CourseComponent = "LEC" | "TUT" | "LAB" | "SEM" | "TST";
-export type SectionGroupKey =
-  | "math135Lec"
-  | "math135Tut"
-  | "che102Tut"
-  | "math115Tut"
-  | "math117Tut";
+export type CourseComponent = "LEC" | "TUT" | "LAB" | "SEM" | "TST" | "ELEC";
+export type SectionGroupKey = "labStream" | "cs138Tut" | "math119Tut" | "ece192Tut";
 
 export interface SectionOption {
   value: string;
@@ -18,9 +13,16 @@ export interface SectionGroup {
   key: SectionGroupKey;
   queryParam: string;
   course: string;
-  type: CourseComponent;
+  type: CourseComponent | "STREAM";
+  /** "time" choices change the weekly layout; "room" choices only fill in a room. */
   impact: "time" | "room";
+  /**
+   * When true, this group's meetings stay hidden until a section is chosen and a
+   * placeholder block stands in for them, because the options overlap in time.
+   */
+  requiresSelection?: boolean;
   defaultLabel: string;
+  help: string;
   options: readonly SectionOption[];
 }
 
@@ -34,8 +36,12 @@ interface WeeklyMeeting {
   end: string;
   location: string;
   color: string;
+  /** Short qualifier, e.g. "every other week". */
+  note?: string;
   sectionGroup?: SectionGroupKey;
   sectionValue?: string;
+  /** Stands in for a requiresSelection group until a section is chosen. */
+  placeholderFor?: SectionGroupKey;
 }
 
 export interface TimetableEntry extends Omit<WeeklyMeeting, "days"> {
@@ -53,289 +59,132 @@ export interface SpecialMeeting {
   location: string;
   note: string;
   color: string;
+  sectionGroup?: SectionGroupKey;
+  sectionValue?: string;
 }
 
 export const TIMETABLE_META = {
-  term: "Fall 2026",
+  term: "Winter 2027",
   status: "Official schedule data",
-  audience: "SE31 Fall 2026 · personalize the currently mapped sections",
-  lastChecked: "2026-08-10",
-  sourceLabel: "View Waterloo's Fall 2026 class listings",
+  audience: "Pick your lab stream to see your exact week.",
+  lastChecked: "2026-11-28",
+  sourceLabel: "View Waterloo's class listings",
   sourceUrl: "https://classes.uwaterloo.ca/under.html",
   personalSourceLabel: "Open your schedule in Quest",
   personalSourceUrl:
     "https://quest.pecs.uwaterloo.ca/psp/SS/ACADEMIC/SA/?cmd=login&languageCd=ENG",
   notice:
-    "Based on Waterloo's official Fall 2026 schedule data and Quest rows shared by the cohort. Sections and rooms vary; your own Quest schedule remains authoritative for your enrolment and any changes.",
+    "From Waterloo's schedule and Quest rows shared by the cohort. Quest is authoritative.",
+  cohortNote:
+    "Tue–Thu afternoons depend on your lab stream. Pick one under “My sections”.",
+  electiveNote:
+    "Most SE31 communication-requirement courses (e.g. COMMST 223) sit in the Mon/Wed 10:30–12:20 slot. Check Quest for yours.",
+  roomNote:
+    "Same time for everyone; your section only sets the room.",
+  datedNote:
+    "Tests, extra lectures and labs. Pick a lab stream to see your lab dates.",
 } as const;
 
 const COURSE_COLORS = {
-  math135: "border-[#48301f] bg-[#fefdfa] text-[#48301f]",
-  math117: "border-[#48301f] bg-[#6dacb1] text-[#48301f]",
-  math115: "border-[#48301f] bg-[#f4ad4b] text-[#48301f]",
-  cs137: "border-[#48301f] bg-[#83ced5] text-[#48301f]",
-  che102: "border-[#48301f] bg-[#f8cb10] text-[#48301f]",
-  se101: "border-[#fefdfa] bg-[#48301f] text-[#fefdfa]",
-  gene119: "border-[#48301f] bg-[#d8efee] text-[#48301f]",
-  mthel99: "border-[#356f72] bg-[#eaf7f6] text-[#48301f]",
+  cs138: "border-[#48301f] bg-[#83ced5] text-[#48301f]",
+  ece124: "border-[#48301f] bg-[#f8cb10] text-[#48301f]",
+  ece140: "border-[#48301f] bg-[#f4ad4b] text-[#48301f]",
+  ece192: "border-[#48301f] bg-[#d8efee] text-[#48301f]",
+  math119: "border-[#48301f] bg-[#6dacb1] text-[#48301f]",
+  se102: "border-[#fefdfa] bg-[#48301f] text-[#fefdfa]",
+  open: "border-[#356f72] bg-[#eaf7f6] text-[#48301f]",
 } as const;
+
+const ROOM_UNKNOWN = "Room not shared yet — check Quest";
 
 export const SECTION_GROUPS: readonly SectionGroup[] = [
   {
-    key: "math135Lec",
-    queryParam: "m135-lec",
-    course: "MATH 135",
-    type: "LEC",
+    key: "labStream",
+    queryParam: "lab-stream",
+    course: "ECE 124 / ECE 140",
+    type: "STREAM",
     impact: "time",
-    defaultLabel: "Not sure — show both lectures",
+    requiresSelection: true,
+    defaultLabel: "Not sure — show the afternoons as one block",
+    help: "Your ECE 124/140 lab section number (204, 205 or 206).",
     options: [
-      {
-        value: "011",
-        label: "011 · after MATH 115",
-        room: "MC 2066",
-        meeting: "MWF 1:30–2:20 PM",
-      },
-      {
-        value: "012",
-        label: "012 · morning",
-        room: "RCH 302",
-        meeting: "MWF 8:30–9:20 AM",
-      },
+      { value: "204", label: "Stream 204", room: "E2 labs", meeting: "TUT Tue · ECE 140 lab Wed · ECE 124 lab Thu" },
+      { value: "205", label: "Stream 205", room: "E2 labs", meeting: "ECE 124 lab Tue · TUT Wed · ECE 140 lab Thu" },
+      { value: "206", label: "Stream 206", room: "E2 labs", meeting: "ECE 140 lab Tue · ECE 124 lab Wed · TUT Thu" },
     ],
   },
   {
-    key: "che102Tut",
-    queryParam: "che102-tut",
-    course: "CHE 102",
+    key: "cs138Tut",
+    queryParam: "cs138-tut",
+    course: "CS 138",
     type: "TUT",
-    impact: "room",
-    defaultLabel: "Choose section for room",
+    impact: "time",
+    defaultLabel: "Not sure — show both tutorials",
+    help: "One Friday tutorial each.",
     options: [
-      { value: "128", label: "128", room: "MC 4058", meeting: "Monday 2:30–4:20 PM" },
-      { value: "129", label: "129", room: "DWE 3519", meeting: "Monday 2:30–4:20 PM" },
-      { value: "130", label: "130", room: "STC 0040", meeting: "Monday 2:30–4:20 PM" },
-      { value: "131", label: "131", room: "RCH 206", meeting: "Monday 2:30–4:20 PM" },
+      { value: "101", label: "101 · 11:30", room: "MC 2038 (Jan–Feb), RCH 305 (Mar–Apr)", meeting: "Friday 11:30 AM–12:20 PM" },
+      { value: "102", label: "102 · 12:30", room: ROOM_UNKNOWN, meeting: "Friday 12:30–1:20 PM" },
     ],
   },
   {
-    key: "math115Tut",
-    queryParam: "m115-tut",
-    course: "MATH 115",
+    key: "math119Tut",
+    queryParam: "m119-tut",
+    course: "MATH 119",
     type: "TUT",
     impact: "room",
     defaultLabel: "Choose section for room",
+    help: "",
     options: [
-      { value: "119", label: "119", room: "MC 4040", meeting: "Tuesday 2:30–4:20 PM" },
-      { value: "120", label: "120", room: "RCH 110", meeting: "Tuesday 2:30–4:20 PM" },
+      { value: "104", label: "104", room: "MC 4060", meeting: "Friday 2:30–4:20 PM" },
+      { value: "105", label: "105", room: ROOM_UNKNOWN, meeting: "Friday 2:30–4:20 PM" },
+      { value: "106", label: "106", room: ROOM_UNKNOWN, meeting: "Friday 2:30–4:20 PM" },
     ],
   },
   {
-    key: "math117Tut",
-    queryParam: "m117-tut",
-    course: "MATH 117",
+    key: "ece192Tut",
+    queryParam: "ece192-tut",
+    course: "ECE 192",
     type: "TUT",
     impact: "room",
     defaultLabel: "Choose section for room",
+    help: "",
     options: [
-      { value: "113", label: "113", room: "DWE 1515", meeting: "Thursday 2:30–4:20 PM" },
-      { value: "114", label: "114", room: "DWE 3522A", meeting: "Thursday 2:30–4:20 PM" },
-      { value: "115", label: "115", room: "DWE 3522", meeting: "Thursday 2:30–4:20 PM" },
-    ],
-  },
-  {
-    key: "math135Tut",
-    queryParam: "m135-tut",
-    course: "MATH 135",
-    type: "TUT",
-    impact: "room",
-    defaultLabel: "Choose section for room",
-    options: [
-      { value: "101", label: "101", room: "STC 1012", meeting: "Wednesday 4:00–5:20 PM" },
+      { value: "104", label: "104", room: ROOM_UNKNOWN, meeting: "Five Fridays, 10:30–11:20 AM" },
+      { value: "105", label: "105", room: ROOM_UNKNOWN, meeting: "Five Fridays, 10:30–11:20 AM" },
+      { value: "106", label: "106", room: "STC 0040", meeting: "Five Fridays, 10:30–11:20 AM" },
     ],
   },
 ] as const;
 
+const LAB_STREAMS = [
+  { stream: "204", tutDay: "Tuesday", ece140LabDay: "Wednesday", ece124LabDay: "Thursday" },
+  { stream: "205", tutDay: "Wednesday", ece140LabDay: "Thursday", ece124LabDay: "Tuesday" },
+  { stream: "206", tutDay: "Thursday", ece140LabDay: "Tuesday", ece124LabDay: "Wednesday" },
+] as const;
+
 const WEEKLY_MEETINGS: readonly WeeklyMeeting[] = [
-  {
-    id: "math135-lec-011",
-    course: "MATH 135",
-    type: "LEC",
-    section: "011",
-    days: ["Monday", "Wednesday", "Friday"],
-    start: "13:30",
-    end: "14:20",
-    location: "MC 2066",
-    color: COURSE_COLORS.math135,
-    sectionGroup: "math135Lec",
-    sectionValue: "011",
-  },
-  {
-    id: "math135-lec-012",
-    course: "MATH 135",
-    type: "LEC",
-    section: "012",
-    days: ["Monday", "Wednesday", "Friday"],
-    start: "08:30",
-    end: "09:20",
-    location: "RCH 302",
-    color: COURSE_COLORS.math135,
-    sectionGroup: "math135Lec",
-    sectionValue: "012",
-  },
-  {
-    id: "math117-lec-005",
-    course: "MATH 117",
-    type: "LEC",
-    section: "005",
-    days: ["Monday", "Wednesday", "Friday"],
-    start: "09:30",
-    end: "10:20",
-    location: "STC 0040",
-    color: COURSE_COLORS.math117,
-  },
-  {
-    id: "che102-lec-010-mw",
-    course: "CHE 102",
-    type: "LEC",
-    section: "010",
-    days: ["Monday", "Wednesday"],
-    start: "10:30",
-    end: "11:20",
-    location: "STC 0040",
-    color: COURSE_COLORS.che102,
-  },
-  {
-    id: "che102-lec-010-f",
-    course: "CHE 102",
-    type: "LEC",
-    section: "010",
-    days: ["Friday"],
-    start: "14:30",
-    end: "15:20",
-    location: "STC 0040",
-    color: COURSE_COLORS.che102,
-  },
-  {
-    id: "math115-lec-010",
-    course: "MATH 115",
-    type: "LEC",
-    section: "010",
-    days: ["Monday", "Wednesday", "Friday"],
-    start: "12:30",
-    end: "13:20",
-    location: "STC 0040",
-    color: COURSE_COLORS.math115,
-  },
-  {
-    id: "che102-tut",
-    course: "CHE 102",
-    type: "TUT",
-    days: ["Monday"],
-    start: "14:30",
-    end: "16:20",
-    location: "Room varies — choose your section",
-    color: COURSE_COLORS.che102,
-    sectionGroup: "che102Tut",
-  },
-  {
-    id: "cs137-lec-001",
-    course: "CS 137",
-    type: "LEC",
-    section: "001",
-    days: ["Tuesday", "Thursday"],
-    start: "10:00",
-    end: "11:20",
-    location: "STC 0040",
-    color: COURSE_COLORS.cs137,
-  },
-  {
-    id: "cs137-tut-101",
-    course: "CS 137",
-    type: "TUT",
-    section: "101",
-    days: ["Tuesday"],
-    start: "12:30",
-    end: "14:20",
-    location: "STC 0040",
-    color: COURSE_COLORS.cs137,
-  },
-  {
-    id: "math115-tut",
-    course: "MATH 115",
-    type: "TUT",
-    days: ["Tuesday"],
-    start: "14:30",
-    end: "16:20",
-    location: "Room varies — choose your section",
-    color: COURSE_COLORS.math115,
-    sectionGroup: "math115Tut",
-  },
-  {
-    id: "gene119-sem-016",
-    course: "GENE 119",
-    type: "SEM",
-    section: "016",
-    days: ["Wednesday"],
-    start: "14:30",
-    end: "15:20",
-    location: "STC 0040",
-    color: COURSE_COLORS.gene119,
-  },
-  {
-    id: "math135-tut",
-    course: "MATH 135",
-    type: "TUT",
-    days: ["Wednesday"],
-    start: "16:00",
-    end: "17:20",
-    location: "Room varies — choose your section",
-    color: COURSE_COLORS.math135,
-    sectionGroup: "math135Tut",
-  },
-  {
-    id: "se101-lab-201",
-    course: "SE 101",
-    type: "LAB",
-    section: "201",
-    days: ["Thursday"],
-    start: "12:30",
-    end: "14:20",
-    location: "E2 1792",
-    color: COURSE_COLORS.se101,
-  },
-  {
-    id: "math117-tut",
-    course: "MATH 117",
-    type: "TUT",
-    days: ["Thursday"],
-    start: "14:30",
-    end: "16:20",
-    location: "Room varies — choose your section",
-    color: COURSE_COLORS.math117,
-    sectionGroup: "math117Tut",
-  },
-  {
-    id: "se101-sem-101",
-    course: "SE 101",
-    type: "SEM",
-    section: "101",
-    days: ["Friday"],
-    start: "10:30",
-    end: "11:20",
-    location: "STC 0040",
-    color: COURSE_COLORS.se101,
-  },
-  {
-    id: "se101-lec-001",
-    course: "SE 101",
-    type: "LEC",
-    section: "001",
-    days: ["Friday"],
-    start: "15:30",
-    end: "16:20",
-    location: "STC 0040",
-    color: COURSE_COLORS.se101,
-  },
+  // Whole-cohort meetings.
+  { id: "ece124-lec-002", course: "ECE 124", type: "LEC", section: "002", days: ["Monday", "Wednesday", "Friday"], start: "08:30", end: "09:20", location: "STC 0040", color: COURSE_COLORS.ece124 },
+  { id: "math119-lec-002", course: "MATH 119", type: "LEC", section: "002", days: ["Monday", "Wednesday", "Friday"], start: "09:30", end: "10:20", location: "STC 0040", color: COURSE_COLORS.math119 },
+  { id: "elective-slot", course: "Communication course", type: "ELEC", days: ["Monday", "Wednesday"], start: "10:30", end: "12:20", location: "Usually here — check Quest", color: `${COURSE_COLORS.open} border-dashed` },
+  { id: "ece192-lec-002", course: "ECE 192", type: "LEC", section: "002", days: ["Monday", "Friday"], start: "13:30", end: "14:20", location: "STC 0060", note: "most weeks", color: COURSE_COLORS.ece192 },
+  { id: "se102-sem-001", course: "SE 102", type: "SEM", section: "001", days: ["Monday"], start: "14:30", end: "15:20", location: "STC 0060", color: COURSE_COLORS.se102 },
+  { id: "ece140-lec-002", course: "ECE 140", type: "LEC", section: "002", days: ["Tuesday", "Thursday"], start: "08:30", end: "09:50", location: "STC 0040", color: COURSE_COLORS.ece140 },
+  { id: "cs138-lec-001", course: "CS 138", type: "LEC", section: "001", days: ["Tuesday", "Thursday"], start: "10:00", end: "11:20", location: "MC 1085", color: COURSE_COLORS.cs138 },
+  { id: "ece124-tut-104", course: "ECE 124", type: "TUT", section: "104", days: ["Tuesday"], start: "11:30", end: "12:20", location: "STC 0040", color: COURSE_COLORS.ece124 },
+  { id: "math119-tut", course: "MATH 119", type: "TUT", days: ["Friday"], start: "14:30", end: "16:20", location: "Room varies — choose your section", color: COURSE_COLORS.math119, sectionGroup: "math119Tut" },
+
+  // CS 138 tutorial: one of two Friday times.
+  { id: "cs138-tut-101", course: "CS 138", type: "TUT", section: "101", days: ["Friday"], start: "11:30", end: "12:20", location: "MC 2038 (Jan–Feb), RCH 305 (Mar–Apr)", color: COURSE_COLORS.cs138, sectionGroup: "cs138Tut", sectionValue: "101" },
+  { id: "cs138-tut-102", course: "CS 138", type: "TUT", section: "102", days: ["Friday"], start: "12:30", end: "13:20", location: ROOM_UNKNOWN, color: COURSE_COLORS.cs138, sectionGroup: "cs138Tut", sectionValue: "102" },
+
+  // Lab-stream afternoons: a placeholder until a stream is chosen, then the stream's own blocks.
+  { id: "lab-stream-placeholder", course: "ECE labs / ECE 140 TUT", type: "LAB", days: ["Tuesday", "Wednesday", "Thursday"], start: "13:30", end: "16:20", location: "Depends on your lab stream", color: `${COURSE_COLORS.open} border-dashed`, placeholderFor: "labStream" },
+  ...LAB_STREAMS.flatMap(({ stream, tutDay, ece140LabDay, ece124LabDay }): WeeklyMeeting[] => [
+    { id: `ece140-tut-${stream}`, course: "ECE 140", type: "TUT", section: `1${stream.slice(1)}`, days: [tutDay], start: "14:30", end: "16:20", location: stream === "206" ? "RCH 204" : ROOM_UNKNOWN, note: "quiz (CDT) slot", color: COURSE_COLORS.ece140, sectionGroup: "labStream", sectionValue: stream },
+    { id: `ece140-lab-${stream}`, course: "ECE 140", type: "LAB", section: stream, days: [ece140LabDay], start: "13:30", end: "16:20", location: "E2 3344", note: "every other week", color: COURSE_COLORS.ece140, sectionGroup: "labStream", sectionValue: stream },
+    { id: `ece124-lab-${stream}`, course: "ECE 124", type: "LAB", section: stream, days: [ece124LabDay], start: "13:30", end: "16:20", location: "E2 2364", note: "every other week", color: COURSE_COLORS.ece124, sectionGroup: "labStream", sectionValue: stream },
+  ]),
 ];
 
 const DAY_ORDER: readonly Weekday[] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
@@ -360,37 +209,73 @@ export const TIMETABLE: TimetableEntry[] = WEEKLY_MEETINGS
       a.type.localeCompare(b.type),
   );
 
-export const UNSCHEDULED_COURSES = [
-  {
-    course: "MTHEL 99",
-    type: "LEC" as const,
-    section: "002",
-    location: "Online",
-    note: "Section 002 is in the supplied schedule; yours may differ. No meeting time is listed.",
-    color: COURSE_COLORS.mthel99,
+// Biweekly lab dates per stream, from the published Winter 2027 schedule.
+const LAB_DATES: Record<"ece124" | "ece140", Record<string, readonly string[]>> = {
+  ece124: {
+    "204": ["2027-01-14", "2027-01-28", "2027-02-11", "2027-03-11", "2027-03-25"],
+    "205": ["2027-01-12", "2027-01-26", "2027-02-09", "2027-03-09", "2027-03-23"],
+    "206": ["2027-01-13", "2027-01-27", "2027-02-10", "2027-03-10", "2027-03-24"],
   },
-] as const;
+  ece140: {
+    "204": ["2027-01-20", "2027-02-03", "2027-03-03", "2027-03-17", "2027-03-31"],
+    "205": ["2027-01-21", "2027-02-04", "2027-03-04", "2027-03-18", "2027-04-01"],
+    "206": ["2027-01-19", "2027-02-02", "2027-03-02", "2027-03-16", "2027-03-30"],
+  },
+};
 
-export const SPECIAL_MEETINGS: readonly SpecialMeeting[] = [
-  { id: "cs137-lab-2026-09-15", course: "CS 137", type: "LAB", section: "201", date: "2026-09-15", start: "12:30", end: "14:20", location: "STC 0040", note: "Dated LAB meeting", color: COURSE_COLORS.cs137 },
-  { id: "se101-extra-2026-09-17", course: "SE 101", type: "LEC", section: "001", date: "2026-09-17", start: "08:30", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.se101 },
-  { id: "math115-extra-2026-09-22", course: "MATH 115", type: "LEC", section: "010", date: "2026-09-22", start: "08:30", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.math115 },
-  { id: "che102-extra-2026-09-24", course: "CHE 102", type: "LEC", section: "010", date: "2026-09-24", start: "09:00", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.che102 },
-  { id: "cs137-extra-2026-10-01", course: "CS 137", type: "LEC", section: "001", date: "2026-10-01", start: "08:30", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.cs137 },
-  { id: "se101-extra-2026-10-08", course: "SE 101", type: "LEC", section: "001", date: "2026-10-08", start: "08:30", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.se101 },
-  { id: "math117-extra-2026-10-20", course: "MATH 117", type: "LEC", section: "005", date: "2026-10-20", start: "08:30", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.math117 },
-  { id: "math135-test-2026-10-21", course: "MATH 135", type: "TST", section: "201", date: "2026-10-21", start: "19:00", end: "20:50", location: "TBA", note: "Scheduled test", color: COURSE_COLORS.math135 },
-  { id: "math117-test-2026-10-22", course: "MATH 117", type: "TST", section: "201", date: "2026-10-22", start: "16:30", end: "18:20", location: "TBA", note: "Scheduled test", color: COURSE_COLORS.math117 },
-  { id: "che102-test-2026-10-23", course: "CHE 102", type: "TST", section: "201", date: "2026-10-23", start: "18:30", end: "20:00", location: "TBA", note: "Scheduled test", color: COURSE_COLORS.che102 },
-  { id: "math115-test-2026-10-26", course: "MATH 115", type: "TST", section: "201", date: "2026-10-26", start: "16:30", end: "18:20", location: "TBA", note: "Scheduled test", color: COURSE_COLORS.math115 },
-  { id: "cs137-extra-2026-10-27", course: "CS 137", type: "LEC", section: "001", date: "2026-10-27", start: "12:30", end: "14:20", location: "TBA", note: "Additional dated LEC", color: COURSE_COLORS.cs137 },
-  { id: "che102-extra-2026-10-29", course: "CHE 102", type: "LEC", section: "010", date: "2026-10-29", start: "09:00", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.che102 },
-  { id: "math115-extra-2026-11-03", course: "MATH 115", type: "LEC", section: "010", date: "2026-11-03", start: "08:30", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.math115 },
-  { id: "cs137-extra-2026-11-05", course: "CS 137", type: "LEC", section: "001", date: "2026-11-05", start: "08:30", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.cs137 },
-  { id: "math117-extra-2026-11-10", course: "MATH 117", type: "LEC", section: "005", date: "2026-11-10", start: "08:30", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.math117 },
-  { id: "che102-extra-2026-11-12", course: "CHE 102", type: "LEC", section: "010", date: "2026-11-12", start: "09:00", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.che102 },
-  { id: "math115-extra-2026-11-17", course: "MATH 115", type: "LEC", section: "010", date: "2026-11-17", start: "08:30", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.math115 },
-  { id: "cs137-extra-2026-11-19", course: "CS 137", type: "LEC", section: "001", date: "2026-11-19", start: "08:30", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.cs137 },
-  { id: "math117-extra-2026-11-24", course: "MATH 117", type: "LEC", section: "005", date: "2026-11-24", start: "08:30", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.math117 },
-  { id: "se101-extra-2026-11-26", course: "SE 101", type: "LEC", section: "001", date: "2026-11-26", start: "08:30", end: "09:50", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.se101 },
-] as const;
+const ECE192_TUT_DATES = ["2027-01-22", "2027-02-05", "2027-03-12", "2027-03-19", "2027-04-02"];
+
+const labMeetings: SpecialMeeting[] = (["ece124", "ece140"] as const).flatMap((course) =>
+  Object.entries(LAB_DATES[course]).flatMap(([stream, dates]) =>
+    dates.map((date, index) => ({
+      id: `${course}-lab-${stream}-${date}`,
+      course: course === "ece124" ? "ECE 124" : "ECE 140",
+      type: "LAB" as const,
+      section: stream,
+      date,
+      start: "13:30",
+      end: "16:20",
+      location: course === "ece124" ? "E2 2364" : "E2 3344",
+      note: `Lab session ${index + 1} of 5`,
+      color: COURSE_COLORS[course],
+      sectionGroup: "labStream" as const,
+      sectionValue: stream,
+    })),
+  ),
+);
+
+const oneOffMeetings: SpecialMeeting[] = [
+  { id: "cs138-extra-2027-01-18", course: "CS 138", type: "LEC", section: "001", date: "2027-01-18", start: "15:30", end: "16:20", location: "MC 2066", note: "Additional dated LEC", color: COURSE_COLORS.cs138 },
+  { id: "ece140-extra-2027-01-21", course: "ECE 140", type: "LEC", section: "002", date: "2027-01-21", start: "11:30", end: "12:20", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.ece140 },
+  { id: "math119-extra-2027-01-25", course: "MATH 119", type: "LEC", section: "002", date: "2027-01-25", start: "15:30", end: "16:20", location: "STC 0060", note: "Additional dated LEC", color: COURSE_COLORS.math119 },
+  { id: "ece124-extra-2027-01-28", course: "ECE 124", type: "LEC", section: "002", date: "2027-01-28", start: "11:30", end: "12:20", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.ece124 },
+  { id: "cs138-extra-2027-02-01", course: "CS 138", type: "LEC", section: "001", date: "2027-02-01", start: "15:30", end: "16:20", location: "MC 2066", note: "Additional dated LEC", color: COURSE_COLORS.cs138 },
+  { id: "ece124-extra-2027-02-04", course: "ECE 124", type: "LEC", section: "002", date: "2027-02-04", start: "11:30", end: "12:20", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.ece124 },
+  { id: "math119-test-2027-02-22", course: "MATH 119", type: "TST", section: "201", date: "2027-02-22", start: "14:30", end: "16:20", location: "TBA", note: "Common midterm", color: COURSE_COLORS.math119 },
+  { id: "ece140-test-2027-02-23", course: "ECE 140", type: "LEC", section: "002", date: "2027-02-23", start: "12:30", end: "14:20", location: "TBA", note: "2-hour block, most likely the midterm", color: COURSE_COLORS.ece140 },
+  { id: "cs138-test-2027-02-25", course: "CS 138", type: "TST", section: "201", date: "2027-02-25", start: "10:30", end: "12:20", location: "TBA", note: "Midterm", color: COURSE_COLORS.cs138 },
+  { id: "ece124-test-2027-02-26", course: "ECE 124", type: "LEC", section: "002", date: "2027-02-26", start: "12:30", end: "14:20", location: "TBA", note: "2-hour block, most likely the midterm", color: COURSE_COLORS.ece124 },
+  { id: "ece140-extra-2027-03-04", course: "ECE 140", type: "LEC", section: "002", date: "2027-03-04", start: "11:30", end: "12:20", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.ece140 },
+  { id: "math119-extra-2027-03-08", course: "MATH 119", type: "LEC", section: "002", date: "2027-03-08", start: "15:30", end: "16:20", location: "STC 0060", note: "Additional dated LEC", color: COURSE_COLORS.math119 },
+  { id: "ece140-extra-2027-03-11", course: "ECE 140", type: "LEC", section: "002", date: "2027-03-11", start: "11:30", end: "12:20", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.ece140 },
+  { id: "cs138-extra-2027-03-15", course: "CS 138", type: "LEC", section: "001", date: "2027-03-15", start: "15:30", end: "16:20", location: "MC 2066", note: "Additional dated LEC", color: COURSE_COLORS.cs138 },
+  { id: "ece124-extra-2027-03-18", course: "ECE 124", type: "LEC", section: "002", date: "2027-03-18", start: "11:30", end: "12:20", location: "STC 0040", note: "Additional dated LEC", color: COURSE_COLORS.ece124 },
+  { id: "math119-extra-2027-03-29", course: "MATH 119", type: "LEC", section: "002", date: "2027-03-29", start: "15:30", end: "16:20", location: "STC 0060", note: "Additional dated LEC", color: COURSE_COLORS.math119 },
+  ...ECE192_TUT_DATES.map((date) => ({
+    id: `ece192-tut-${date}`,
+    course: "ECE 192",
+    type: "TUT" as const,
+    section: "",
+    date,
+    start: "10:30",
+    end: "11:20",
+    location: "Room varies — choose your section",
+    note: "Tutorial",
+    color: COURSE_COLORS.ece192,
+    sectionGroup: "ece192Tut" as const,
+  })),
+];
+
+export const SPECIAL_MEETINGS: readonly SpecialMeeting[] = [...oneOffMeetings, ...labMeetings].toSorted(
+  (a, b) => a.date.localeCompare(b.date) || timeToMinutes(a.start) - timeToMinutes(b.start) || a.course.localeCompare(b.course),
+);

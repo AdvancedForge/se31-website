@@ -12,6 +12,6 @@ export const SITE_CONFIG: SiteConfig = {
   tagline: "Our cohort, all in one place.",
   siteUrl: "https://advancedforge.github.io/se31-website/",
   githubUrl: "https://github.com/AdvancedForge/se31-website",
-  discordUrl: undefined, // Optional: "https://discord.gg/your-invite"
+  discordUrl: "https://discord.gg/8SRwZpA8tU",
   disclaimer: "Unofficial student-run project. Not affiliated with the University of Waterloo.",
 };

@@ -1,0 +1,106 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { COOP_FACTS, COOP_GUIDES, COOP_HELP, COOP_META, COOP_STEPS } from "../data/coop";
+import { DEADLINES } from "../data/deadlines";
+import { formatTorontoDate, formatTorontoDateTime, getDeadlineStartTime } from "../utils/date";
+
+const base = import.meta.env.BASE_URL;
+const coopDates = DEADLINES.filter((deadline) => deadline.category === "co-op").toSorted(
+  (a, b) => getDeadlineStartTime(a) - getDeadlineStartTime(b),
+);
+---
+
+<Layout
+  title="First co-op search — SE31 Nest"
+  description="How SE31's first co-op search works: WaterlooWorks rounds, application limits, interviews, rankings, arranging your own job and who to ask."
+>
+  <Navbar />
+  <main id="main-content" tabindex="-1">
+    <PageIntro
+      eyebrow={`Co-op · ${COOP_META.workTerm}`}
+      title="Your first co-op search."
+      description={`You search during 1B; the work term runs ${COOP_META.workTermDates}.`}
+    >
+      <div class="mt-4 flex flex-wrap gap-3">
+        {COOP_GUIDES.map((guide) => (
+          <a href={guide.url} target="_blank" rel="noopener noreferrer" class="brand-button-primary">{guide.label} ↗</a>
+        ))}
+      </div>
+      <p class="mt-3 text-sm font-semibold text-brown/80">Student-written guides by Sahil and Daniel. Official rules checked {formatTorontoDate(COOP_META.lastVerified)}.</p>
+    </PageIntro>
+
+    <div class="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+      <section aria-labelledby="coop-dates-heading">
+        <h2 id="coop-dates-heading" class="text-xl font-semibold text-ink dark:text-paper">Key dates</h2>
+        <ol class="cozy-panel mt-4 divide-y divide-teal-deep/10 overflow-hidden dark:divide-sky/15">
+          {coopDates.map((deadline) => (
+            <li class="grid gap-1 p-4 sm:grid-cols-[17rem_1fr] sm:gap-5 sm:p-5">
+              <p class="text-sm font-bold text-teal-deep dark:text-sky">{formatTorontoDateTime(deadline.startDate)}</p>
+              <div>
+                <p class="font-semibold text-ink dark:text-paper">{deadline.title}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-4 text-sm">
+          <a href={`${base}deadlines`} class="brand-text-link font-bold text-teal-deep dark:text-sky">All deadlines and calendar feed →</a>
+        </p>
+      </section>
+
+      <section class="mt-6" aria-labelledby="coop-steps-heading">
+        <h2 id="coop-steps-heading" class="text-xl font-semibold text-ink dark:text-paper">How it works</h2>
+        <ol class="mt-4 space-y-3">
+          {COOP_STEPS.map((step, index) => (
+            <li class="cozy-panel p-5 sm:p-5">
+              <div class="flex items-start gap-4">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-hardhat font-bold text-brown" aria-hidden="true">{index + 1}</span>
+                <div class="min-w-0">
+                  <h3 class="text-xl font-semibold text-ink dark:text-paper">{step.title}</h3>
+                  <ul class="mt-3 space-y-2 leading-6 text-muted dark:text-paper/75">
+                    {step.points.map((point) => (
+                      <li class="flex gap-3"><span aria-hidden="true" class="text-teal-deep dark:text-sky">•</span><span>{point}</span></li>
+                    ))}
+                  </ul>
+                  <a href={step.source.url} target="_blank" rel="noopener noreferrer" class="brand-text-link mt-3 inline-block text-sm font-bold text-teal-deep dark:text-sky">{step.source.label} ↗</a>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="mt-6" aria-labelledby="coop-facts-heading">
+        <h2 id="coop-facts-heading" class="text-xl font-semibold text-ink dark:text-paper">Good to know</h2>
+        <div class="mt-4 grid gap-4 md:grid-cols-3">
+          {COOP_FACTS.map((fact) => (
+            <div class="cozy-panel flex flex-col p-5">
+              <p class="text-xs font-bold text-teal-deep dark:text-sky">{fact.label}</p>
+              <p class="mt-1 text-xl font-semibold text-ink dark:text-paper">{fact.value}</p>
+              <p class="mt-2 flex-grow text-sm leading-6 text-muted dark:text-paper/70">{fact.detail}</p>
+              <a href={fact.source.url} target="_blank" rel="noopener noreferrer" class="brand-text-link mt-3 text-sm font-bold text-teal-deep dark:text-sky">{fact.source.label} ↗</a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-6" aria-labelledby="coop-help-heading">
+        <h2 id="coop-help-heading" class="text-xl font-semibold text-ink dark:text-paper">Who to ask</h2>
+        <div class="cozy-panel mt-4 grid overflow-hidden sm:grid-cols-2">
+          {COOP_HELP.map((item) => (
+            <a href={item.url} target="_blank" rel="noopener noreferrer" class="block border-b border-teal-deep/10 p-5 transition-colors hover:bg-sky/12 dark:border-sky/15 dark:hover:bg-sky/8 sm:p-5 sm:odd:border-r">
+              <h3 class="font-semibold text-ink dark:text-paper">{item.title} <span aria-hidden="true">↗</span></h3>
+              <p class="mt-1 text-sm leading-6 text-muted dark:text-paper/70">{item.detail}</p>
+            </a>
+          ))}
+        </div>
+        <p class="mt-4 text-sm">
+          <a href={`${base}help`} class="brand-text-link font-bold text-teal-deep dark:text-sky">More contacts and support →</a>
+        </p>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Layout>

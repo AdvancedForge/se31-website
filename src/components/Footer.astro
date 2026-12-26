@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <footer class="brand-surface mt-auto bg-sky text-brown">
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
     <div class="grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
       <div class="max-w-md">
         <div class="flex items-center gap-3">
@@ -17,7 +17,7 @@ const base = import.meta.env.BASE_URL;
             <p class="text-sm font-semibold text-brown/80">Our cohort, all in one place.</p>
           </div>
         </div>
-        <p class="mt-5 text-sm leading-6 text-brown/80">{SITE_CONFIG.disclaimer}</p>
+        <p class="mt-4 text-sm leading-6 text-brown/80">{SITE_CONFIG.disclaimer}</p>
       </div>
 
       <div>
@@ -26,13 +26,21 @@ const base = import.meta.env.BASE_URL;
           <li><a class="brand-text-link focus-visible:outline-brown" href={`${base}courses`}>Courses</a></li>
           <li><a class="brand-text-link focus-visible:outline-brown" href={`${base}deadlines`}>Deadlines</a></li>
           <li><a class="brand-text-link focus-visible:outline-brown" href={`${base}timetable`}>Timetable</a></li>
-          <li><a class="brand-text-link focus-visible:outline-brown" href={`${base}resources`}>Resources</a></li>
+          <li><a class="brand-text-link focus-visible:outline-brown" href={`${base}co-op`}>Co-op</a></li>
+          <li><a class="brand-text-link focus-visible:outline-brown" href={`${base}resources`}>Links</a></li>
+          <li><a class="brand-text-link focus-visible:outline-brown" href={`${base}help`}>Help & contacts</a></li>
         </ul>
       </div>
 
       <div>
-        <p class="text-sm font-bold text-brown">About this site</p>
+        <p class="text-sm font-bold text-brown">Community</p>
         <ul class="mt-4 space-y-2 text-sm">
+          {SITE_CONFIG.discordUrl && (
+            <li><a class="brand-text-link focus-visible:outline-brown" href={SITE_CONFIG.discordUrl} target="_blank" rel="noopener noreferrer">SE31 Discord ↗</a></li>
+          )}
+          <li><a class="brand-text-link focus-visible:outline-brown" href={`${base}announcements`}>Announcements</a></li>
+          <li><a class="brand-text-link focus-visible:outline-brown" href={`${base}projects`}>Projects</a></li>
+          <li><a class="brand-text-link focus-visible:outline-brown" href={`${base}tips`}>Tips</a></li>
           <li><a class="brand-text-link focus-visible:outline-brown" href={`${base}contribute`}>Contribute</a></li>
           <li><a class="brand-text-link focus-visible:outline-brown" href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer">View the code ↗</a></li>
           <li><a class="brand-text-link focus-visible:outline-brown" href={`${SITE_CONFIG.githubUrl}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">MIT licence ↗</a></li>
